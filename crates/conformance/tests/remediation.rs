@@ -171,7 +171,11 @@ fn remediation_rm_04() {
     assert!(!workflow.contains("types: [opened, synchronize, reopened, labeled]"));
 
     let output = std::process::Command::new("node")
-        .args(["--test", "--test-reporter=tap", "remediation/settings-safety.test.mjs"])
+        .args([
+            "--test",
+            "--test-reporter=tap",
+            "remediation/settings-safety.test.mjs",
+        ])
         .current_dir(root())
         .output()
         .expect("Node.js must run the governed settings acceptance tests");
