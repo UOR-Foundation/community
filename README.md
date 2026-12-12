@@ -1,12 +1,13 @@
-![community: illustrative local UOR Foundation PNG, not approved project artwork](assets/readme-banner-PLACEHOLDER.png)
-
-*Illustrative placeholder pending Foundation brand review.*
+<picture>
+  <source srcset="assets/readme-banner.webp" type="image/webp">
+  <img src="assets/readme-banner.png" alt="Community: Modeled community decisions, UOR Foundation" width="100%">
+</picture>
 
 # UOR Foundation Community
 
 **A modeled set of Foundation community decisions and operational rules.** The source distinguishes its formal application model from the website and its real-world governance outcomes.
 
-[What is included](#what-is-in-it) · [CHAOSS model](#the-chaoss-register) · [Decision apps](#the-decision-apps) · [Future work](#where-this-is-going) · [Product facets](#product-facets) · [Conformance evidence](CONFORMANCE.md)
+[What is included](#what-is-in-it) · [CHAOSS model](#the-chaoss-register) · [Decision apps](#the-decision-apps) · [Roadmap and open claims](#where-this-is-going) · [Product facets](#product-facets) · [Conformance evidence](CONFORMANCE.md)
 
 [![Verification evidence](https://img.shields.io/badge/evidence-conformance-718096)](CONFORMANCE.md)
 
@@ -15,16 +16,18 @@ The community model of the UOR Foundation, as a Prism application. It brings
 the Foundation's own norms (the Bylaws, the governance framework, the TOC
 lifecycle, the repository standards and the Code of Conduct) together with
 [CHAOSS](https://chaoss.community), the Linux Foundation's community health
-standard, implemented in full. Each claim in it is checked by the Lean kernel
-in the SDK that `prismpm.lock` pins.
+metrics and metrics models. The formal application is designed to be checked by the Lean kernel
+in the SDK that `prismpm.lock` pins. The [conformance register](CONFORMANCE.md) distinguishes constructed evidence, imported facts and open claims; it is not evidence that every community outcome is achieved.
 
-**Live:** https://uor-foundation.github.io/community/
+**Start here:** Read the [decision-app overview](#the-decision-apps), then open the [conformance register](CONFORMANCE.md) and locate `CC-03` under **chaoss**. The entry explains how unmatched definitions remain explicit open claims rather than being guessed. This is a document-first evaluation, not a live decision execution.
+
+**Published site:** https://uor-foundation.github.io/community/
 
 ## What is in it
 
 | Part | What it is | Where |
 | --- | --- | --- |
-| Decision apps | 28 decisions in one application: the TOC lifecycle, the repository files, protection, standards and naming norms, the Code of Conduct ladder, PROV-O contribution attribution, the Discord read policy, CHAOSS observation admission, and one ISO/IEC 15939 indicator per CHAOSS metrics model. A router answers `<app> <fields>` | `apps/*.prompt.json`, `app/src/Uor*.lex.tex`, `app/src/Chaoss*.lex.tex` |
+| Decision apps | 35 prompt definitions in the current [application set](apps/set.json): the TOC lifecycle, the repository files, protection, standards and naming norms, the Code of Conduct ladder, PROV-O contribution attribution, the Discord read policy, CHAOSS observation admission, and one ISO/IEC 15939 indicator per CHAOSS metrics model. A router answers `<app> <fields>` | `apps/*.prompt.json`, `app/src/Uor*.lex.tex`, `app/src/Chaoss*.lex.tex` |
 | Community facet | `Foundation.Community.V1`: CHAOSS metrics, metrics models, working groups, the release they come from and open claims, with the validity check of the register | `app/src/Foundation/Community/V1/Model.lex.tex` |
 | CHAOSS register | Every released CHAOSS metric (98) and metrics model (19), each read from its working group's repository at a pinned commit and addressed by its sha256 | `chaoss/register.json`, `app/src/Chaoss.lex.tex` |
 | Facets | Architecture (ISO/IEC/IEEE 42010), design (OPM, UML), features and journeys, security (STRIDE), quality (ISO/IEC 25010) and compliance | `app/src/*.lex.tex` |
@@ -66,12 +69,7 @@ apps/build.sh --check    # fail if a generated file is stale
 
 ## Where this is going
 
-This is the first part of the full model. The plan, including every facet, the
-standards each one implements and how each stakeholder sees the model, is
-tracked in the project. The next parts are:
-
-- the ISO/IEC 15939 measurement mapping of every metric and model;
-- the GrimoireLab oracle in `standards.lock`.
+The original next steps were the ISO/IEC 15939 measurement mapping and the GrimoireLab oracle. The current [CHAOSS conformance register](CONFORMANCE.md#chaoss) now records both as scoped obligations (`CC-04` through `CC-08`), including typed open claims, drafted upstream contributions and proposed bindings. Registration is not a claim that all mappings are settled or that the current build has passed. The project tracks the remaining facet and stakeholder work.
 
 Built from [UOR-Foundation/template](https://github.com/UOR-Foundation/template);
 [AGENTS.md](AGENTS.md) holds rules R1 to R6. Licensed under
