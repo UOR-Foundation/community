@@ -1,6 +1,9 @@
-![Illustrative UOR Foundation artwork for the GrimoireLab Discord contribution](assets/readme-banner-PLACEHOLDER.png)
+<picture>
+  <source srcset="assets/readme-banner.webp" type="image/webp">
+  <img src="assets/readme-banner.png" alt="GrimoireLab Discord: Discord data integration, UOR Foundation" width="100%">
+</picture>
 
-*Provisional Foundation artwork for this repository; it is not CHAOSS or GrimoireLab branding, and it has not been approved as a project mark.*
+*Foundation repository artwork, not an official CHAOSS or GrimoireLab mark or endorsement.*
 
 # GrimoireLab Discord
 
@@ -10,6 +13,8 @@
 
 [![Bootstrap acceptance](https://github.com/UOR-Foundation/grimoirelab-discord/actions/workflows/bootstrap.yml/badge.svg?branch=main)](https://github.com/UOR-Foundation/grimoirelab-discord/actions/workflows/bootstrap.yml)
 [![Generated artifact check](https://github.com/UOR-Foundation/grimoirelab-discord/actions/workflows/prism-build.yml/badge.svg?branch=main)](https://github.com/UOR-Foundation/grimoirelab-discord/actions/workflows/prism-build.yml)
+
+**Start here:** Open [CONFORMANCE.md](CONFORMANCE.md#perceval_discord) and find `PD-01` and `PD-02`. They register rejection of foreign and stale paging responses. This is a document-first review of modeled behavior, not a new test execution or evidence of upstream acceptance.
 
 ## Why this exists
 
@@ -26,7 +31,7 @@ The model represents backend paging as a state machine and contains Lean 4 proof
 
 This is **modeled contribution and upstream-preparation work**. The source describes behavior and evidence; the complete implementation's acceptance status must be determined from the exact pinned toolchain and upstream tests.
 
-The generated source includes Discord pagination and cursor handling, rate-limit behavior, failure cases, and stakeholder-specific architectural views. CHAOSS naming and licensed upstream assets remain separate from the Foundation's provisional repository banner.
+The generated source includes Discord pagination and cursor handling, rate-limit behavior, failure cases, and stakeholder-specific architectural views. CHAOSS naming and licensed upstream assets remain separate from the Foundation's repository banner.
 
 ## Verify the model
 
@@ -67,4 +72,4 @@ Draft submission texts are in `upstream/perceval-pr.md` and `upstream/chronicler
 
 ## License and attribution
 
-Repository code: **MIT OR Apache-2.0**. Vendored CHAOSS marks retain their own licenses. The provisional Foundation banner is separate from CHAOSS project assets and does not imply CHAOSS endorsement.
+Repository code: **MIT OR Apache-2.0**. Vendored CHAOSS marks retain their own licenses. The Foundation repository banner is separate from CHAOSS project assets and does not imply CHAOSS endorsement.
