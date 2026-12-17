@@ -80,3 +80,12 @@ Built from [UOR-Foundation/template](https://github.com/UOR-Foundation/template)
 The facet modules (`app/src/Quality.lex.tex`, `Security.lex.tex`, `Compliance.lex.tex`) are written by the prism-devrel builder (`build-set`) over every app of the community application, from the prompts in `apps/` (`apps/build.sh`). Quality declares the whole ISO/IEC 25010:2023 model (9 characteristics, 40 subcharacteristics) and proves each subcharacteristic is stated by a requirement or listed open. Security enumerates STRIDE per element over every component and data flow and proves each pair is answered by a threat or stated open; the open count is pinned by `strideOpenCount`. Compliance re-proves every facet predicate it cites. `just app` then runs the locked `oscal-1.1.0-structural` oracle on the OSCAL 1.1.0 component definition the verified build emits (`CP-01`).
 
 Planted defect for `CP-01`: the emitted `oscal/component-definition.json` with `"oscal-version":"1.1.0"` changed to `1`. `oscal-validator` printed "OSCAL 1.1.0 JSON structural validation rejected the subject" and exited 4, which fails `just app`. With the file restored, it reports `"valid":true` and `just vv` passes.
+
+## Repositories folded in
+
+These repositories now live in folders here, with their history, as part of the organization consolidation in
+[UOR-Foundation/RHA-temp#3](https://github.com/UOR-Foundation/RHA-temp/issues/3).
+
+| Folder | Came from | Source commit | Notes |
+| --- | --- | --- | --- |
+| [`grimoirelab-discord/`](grimoirelab-discord/) | [UOR-Foundation/grimoirelab-discord](https://github.com/UOR-Foundation/grimoirelab-discord) | `85c81e7c9932` | App folded in from its own repository. Its own CI and site are not ported yet. |
