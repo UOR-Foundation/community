@@ -1,0 +1,188 @@
+{
+  "name": "Perceval Discord backend",
+  "shortName": "Perceval",
+  "live": "https://uor-foundation.github.io/grimoirelab-discord/",
+  "purpose": "Decide the next state of the Discord backend's fetch from the state it is in and the last API response: request the channel, page through its messages, finish, refuse a response that breaks the contract, or fail. Send state, response, returned, limit, remaining, floor or sleep, separated by spaces; it answers channel, paging, done, refused or failed, and invalid request for anything else.",
+  "inputLabel": "Request: state response returned limit remaining floor sleep",
+  "placeholder": "channel ok 0 100 5 1 no",
+  "submitLabel": "Decide",
+  "outputLabel": "Answer",
+  "answers": {
+    "positive": [
+      "channel"
+    ],
+    "negative": [
+      "paging",
+      "done",
+      "refused",
+      "failed"
+    ],
+    "refusal": "invalid request"
+  },
+  "promise": {
+    "headline": "Says conformant exactly when every policy file matches its lock.",
+    "detail": "Each of the six universal policy files is compared with the digest the lock records, and any file that drifted is named."
+  },
+  "claim": "PD-01: the app never answers paging when response is foreign. PD-02: the app never answers paging when response is stale. PD-03: the app never answers paging when returned is above limit. PD-04: the app never answers paging when remaining is at most floor and sleep is no. PD-05: the app never answers done when state is channel. PD-06: the app always answers failed when response is error and state is not done and state is not refused. PD-07: the app always answers done when state is done. PD-08: the app always answers refused when state is refused. PD-09: the app always answers failed when state is failed.",
+  "proposition": {
+    "name": "judge",
+    "text": "judge request :=\n  state is done → done\n  state is refused → refused\n  state is failed → failed\n  response is foreign → refused\n  response is stale → refused\n  response is error → failed\n  returned is above limit → refused\n  state is paging and returned is below limit → done\n  remaining is at most floor and sleep is no → failed\n  otherwise → paging",
+    "plain": "Decide the next state of the Discord backend's fetch from the state it is in and the last API response: request the channel, page through its messages, finish, refuse a response that breaks the contract, or fail."
+  },
+  "theorems": [
+    {
+      "name": "inv001Holds",
+      "statement": "no request meets breaksInv001: the app never answers paging when response is foreign",
+      "how": "Proved by linear arithmetic, checked by the Lean kernel on the UOR MCP server and again by prismpm verify in CI",
+      "where": "app/src/PercevalDiscordProofs.lex.tex"
+    },
+    {
+      "name": "inv002Holds",
+      "statement": "no request meets breaksInv002: the app never answers paging when response is stale",
+      "how": "Proved by linear arithmetic, checked by the Lean kernel on the UOR MCP server and again by prismpm verify in CI",
+      "where": "app/src/PercevalDiscordProofs.lex.tex"
+    },
+    {
+      "name": "inv003Holds",
+      "statement": "no request meets breaksInv003: the app never answers paging when returned is above limit",
+      "how": "Proved by linear arithmetic, checked by the Lean kernel on the UOR MCP server and again by prismpm verify in CI",
+      "where": "app/src/PercevalDiscordProofs.lex.tex"
+    },
+    {
+      "name": "inv004Holds",
+      "statement": "no request meets breaksInv004: the app never answers paging when remaining is at most floor and sleep is no",
+      "how": "Proved by linear arithmetic, checked by the Lean kernel on the UOR MCP server and again by prismpm verify in CI",
+      "where": "app/src/PercevalDiscordProofs.lex.tex"
+    },
+    {
+      "name": "inv005Holds",
+      "statement": "no request meets breaksInv005: the app never answers done when state is channel",
+      "how": "Proved by linear arithmetic, checked by the Lean kernel on the UOR MCP server and again by prismpm verify in CI",
+      "where": "app/src/PercevalDiscordProofs.lex.tex"
+    },
+    {
+      "name": "inv006Holds",
+      "statement": "no request meets breaksInv006: the app always answers failed when response is error and state is not done and state is not refused",
+      "how": "Proved by linear arithmetic, checked by the Lean kernel on the UOR MCP server and again by prismpm verify in CI",
+      "where": "app/src/PercevalDiscordProofs.lex.tex"
+    },
+    {
+      "name": "inv007Holds",
+      "statement": "no request meets breaksInv007: the app always answers done when state is done",
+      "how": "Proved by linear arithmetic, checked by the Lean kernel on the UOR MCP server and again by prismpm verify in CI",
+      "where": "app/src/PercevalDiscordProofs.lex.tex"
+    },
+    {
+      "name": "inv008Holds",
+      "statement": "no request meets breaksInv008: the app always answers refused when state is refused",
+      "how": "Proved by linear arithmetic, checked by the Lean kernel on the UOR MCP server and again by prismpm verify in CI",
+      "where": "app/src/PercevalDiscordProofs.lex.tex"
+    },
+    {
+      "name": "inv009Holds",
+      "statement": "no request meets breaksInv009: the app always answers failed when state is failed",
+      "how": "Proved by linear arithmetic, checked by the Lean kernel on the UOR MCP server and again by prismpm verify in CI",
+      "where": "app/src/PercevalDiscordProofs.lex.tex"
+    }
+  ],
+  "pinned": [
+    {
+      "name": "perceval_discord_pd_01",
+      "what": "PD-01's condition and the theorem that no request meets it. A string-matching test, not a theorem: a planted defect fails it.",
+      "where": "crates/conformance/tests/perceval_discord.rs"
+    },
+    {
+      "name": "perceval_discord_pd_02",
+      "what": "PD-02's condition and the theorem that no request meets it. A string-matching test, not a theorem: a planted defect fails it.",
+      "where": "crates/conformance/tests/perceval_discord.rs"
+    },
+    {
+      "name": "perceval_discord_pd_03",
+      "what": "PD-03's condition and the theorem that no request meets it. A string-matching test, not a theorem: a planted defect fails it.",
+      "where": "crates/conformance/tests/perceval_discord.rs"
+    },
+    {
+      "name": "perceval_discord_pd_04",
+      "what": "PD-04's condition and the theorem that no request meets it. A string-matching test, not a theorem: a planted defect fails it.",
+      "where": "crates/conformance/tests/perceval_discord.rs"
+    },
+    {
+      "name": "perceval_discord_pd_05",
+      "what": "PD-05's condition and the theorem that no request meets it. A string-matching test, not a theorem: a planted defect fails it.",
+      "where": "crates/conformance/tests/perceval_discord.rs"
+    },
+    {
+      "name": "perceval_discord_pd_06",
+      "what": "PD-06's condition and the theorem that no request meets it. A string-matching test, not a theorem: a planted defect fails it.",
+      "where": "crates/conformance/tests/perceval_discord.rs"
+    },
+    {
+      "name": "perceval_discord_pd_07",
+      "what": "PD-07's condition and the theorem that no request meets it. A string-matching test, not a theorem: a planted defect fails it.",
+      "where": "crates/conformance/tests/perceval_discord.rs"
+    },
+    {
+      "name": "perceval_discord_pd_08",
+      "what": "PD-08's condition and the theorem that no request meets it. A string-matching test, not a theorem: a planted defect fails it.",
+      "where": "crates/conformance/tests/perceval_discord.rs"
+    },
+    {
+      "name": "perceval_discord_pd_09",
+      "what": "PD-09's condition and the theorem that no request meets it. A string-matching test, not a theorem: a planted defect fails it.",
+      "where": "crates/conformance/tests/perceval_discord.rs"
+    }
+  ],
+  "trusted": [
+    {
+      "name": "SDK image",
+      "value": "the digest prismpm.lock pins; see the bootstrap workflow's log"
+    },
+    {
+      "name": "Lean toolchain",
+      "value": "leanprover/lean4:v4.32.1"
+    },
+    {
+      "name": "LexLean compiler semantics",
+      "value": "5262e5b4c8b5668ae7066ad686757a6bb7f80c941d515fb9d586894fbc7de69a"
+    },
+    {
+      "name": "prism-code runtime, vendored",
+      "value": "0.2.0, see try/vendor/prism-code/VENDOR.md"
+    },
+    {
+      "name": "Your browser",
+      "value": "runs the WebAssembly guest and this page"
+    }
+  ],
+  "attestations": {
+    "proof": {
+      "id": "not recorded: the proof ran in the SDK image, not on the UOR MCP server",
+      "url": "https://github.com/UOR-Foundation/grimoirelab-discord/actions/workflows/bootstrap.yml"
+    },
+    "build": {
+      "id": "printed by prismpm verify in every pages run",
+      "url": "https://github.com/UOR-Foundation/grimoirelab-discord/actions/workflows/pages.yml"
+    }
+  },
+  "repository": "https://github.com/UOR-Foundation/grimoirelab-discord",
+  "report": "https://github.com/UOR-Foundation/grimoirelab-discord/blob/main/TEMPLATE-VERIFICATION.md",
+  "brand": {
+    "name": "CHAOSS GrimoireLab",
+    "logo": "brand/upstream/chaoss-color.svg",
+    "logoDark": "brand/upstream/chaoss-white.svg",
+    "stylesheet": "card.css",
+    "lock": "brand/upstream/brand.lock.json",
+    "sources": [
+      {
+        "repository": "chaoss/community",
+        "commit": "e3de23a5c7e78fc61a5ae0d78782ed46490ac9c5",
+        "url": "https://github.com/chaoss/community/tree/e3de23a5c7e78fc61a5ae0d78782ed46490ac9c5"
+      },
+      {
+        "repository": "chaoss/grimoirelab",
+        "commit": "61c957b1cf1aecacb40bb1875d4864b6fd679192",
+        "url": "https://github.com/chaoss/grimoirelab/tree/61c957b1cf1aecacb40bb1875d4864b6fd679192"
+      }
+    ]
+  }
+}
