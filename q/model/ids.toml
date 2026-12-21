@@ -1,0 +1,345 @@
+# model/ids.toml --- the conformance ID register.
+#
+# Every ID this repository claims, in one place, so that nothing is referenced
+# without being defined. `CONFORMANCE.md` is generated from this file, and
+# `prism-code build` writes it; `prism-code check` refuses one that is not that
+# generation byte for byte (R1).
+#
+# `level` is the honesty level (R2):
+#   some-true  a fact reproduced from an authority; not established here
+#   build      constructed here and proved by Lean's kernel
+#   open       measured and reported, never asserted
+#
+# Every row has a scenario in `features/suites/`, tagged with its ID and level
+# (R3). A `build` row names its evidence in `theorems`: each a theorem of the
+# model in `app/src/`, written `Module.name`. `prism-code check` refuses the row
+# unless every theorem it names is stated by the model and proved by Lean's
+# kernel, within its declared axioms, in that same check. There is no "pending"
+# state: a capability that is not built does not get a row.
+#
+# A row that specifies a public failure declares it (R5):
+#
+#   failure   the exact response the application gives when it refuses, as text
+#   negative  the ID of the `build` row whose theorems prove the refusal's
+#             condition; this row's own ID when the row is that claim
+#
+# Its scenario is also tagged `@rejects`, and `prism-code build` refuses the row
+# unless it replays at least one acceptance vector whose response is exactly the
+# `failure` text.
+#
+# A capability starts with a row here, then its scenario, then the theorem and
+# the acceptance vectors that are its evidence, in the order `AGENTS.md` sets out.
+
+spec = "template/2"
+
+[[id]]
+id = "DA-01"
+level = "build"
+suite = "agent"
+statement = "A channel is readable exactly when it is a text or forum channel, visible to everyone, labeled public, installed by an admin, with the Message Content intent granted"
+theorems = ["Policy.readPermitOnly", "Policy.readPermitWhen"]
+
+[[id]]
+id = "DA-02"
+level = "build"
+suite = "agent"
+statement = "A message is indexed only when its channel is readable, it is a person's conversation rather than a bot's message or a request to the agent, and its author has not opted out"
+theorems = ["Policy.indexAdmitOnly", "Policy.noRequestIndexed"]
+
+[[id]]
+id = "DA-03"
+level = "build"
+suite = "agent"
+statement = "The agent replies only to a mention, a reply to itself or a slash command, in a text or forum channel visible to everyone, and never in a direct message"
+theorems = ["Policy.replyOnlyWhenInvited"]
+
+[[id]]
+id = "DA-04"
+level = "build"
+suite = "agent"
+statement = "No reindex or forget-channel command is allowed without the admin role, and forget-me is always allowed"
+theorems = ["Policy.adminNeedsRole", "Policy.forgetMeAlways"]
+failure = "not authorized"
+negative = "DA-04"
+
+[[id]]
+id = "DA-05"
+level = "build"
+suite = "agent"
+statement = "A request is allowed only while the user counter and the channel counter are each under their limit"
+theorems = ["Policy.rateUnderBothLimits"]
+failure = "rate limited"
+negative = "DA-05"
+
+[[id]]
+id = "DA-06"
+level = "build"
+suite = "agent"
+statement = "No answer is sent with zero citations, and only the high score band is answered without a low-confidence notice"
+theorems = ["Policy.noUncitedAnswer", "Policy.mediumCarriesNotice"]
+failure = "not grounded"
+negative = "DA-06"
+
+[[id]]
+id = "DA-07"
+level = "build"
+suite = "agent"
+statement = "An answer resting on an open claim is labelled open, and an answer is labelled build only when every claim it rests on is build"
+theorems = ["Policy.openStaysOpen", "Policy.builtNeedsBuilt"]
+
+[[id]]
+id = "DA-08"
+level = "build"
+suite = "agent"
+statement = "Of two conflicting sources the preferred one is never the less trusted, in the order community, website, GitHub, Discord"
+theorems = ["Policy.preferredIsMostTrusted"]
+
+[[id]]
+id = "DA-09"
+level = "build"
+suite = "agent"
+statement = "A forget request always deletes, and without one nothing within its age limit is deleted"
+theorems = ["Policy.forgetDeletes", "Policy.keepsWithinLimit"]
+
+[[id]]
+id = "DA-10"
+level = "build"
+suite = "agent"
+statement = "An item is cited only when it has a label, its recomputed label matched and it is not revoked"
+theorems = ["Policy.citeOnlyVerified"]
+
+[[id]]
+id = "DA-11"
+level = "build"
+suite = "agent"
+statement = "No Discord item is ever assigned the public namespace"
+theorems = ["Policy.discordPrivate"]
+
+[[id]]
+id = "DA-12"
+level = "build"
+suite = "contract"
+statement = "The agent answers invalid request to a request that is not exactly eight bytes"
+theorems = ["Contract.accepts_exactly_a_request"]
+failure = "invalid request"
+negative = "DA-12"
+
+[[id]]
+id = "DA-13"
+level = "open"
+suite = "agent"
+statement = "The agent's read policy answers each of the 96 read requests as uor-discord-read does in the community's signed holo, measured at every start, and the agent does not start otherwise"
+
+[[id]]
+id = "DA-14"
+level = "open"
+suite = "agent"
+statement = "A community decision in an answer is what the community's signed holo answered, asked only when every input was read from the question"
+
+[[id]]
+id = "DA-15"
+level = "open"
+suite = "agent"
+statement = "Every question the agent answers or refuses leaves a context record and an answer record named by their BLAKE3 kappa labels, and an event with no text, author or label of either"
+
+[[id]]
+id = "DA-16"
+level = "build"
+suite = "agent"
+statement = "Access control follows LangBot's: under a whitelist only a listed session continues, and under a blacklist a listed session never does"
+theorems = ["Policy.whitelistOnlyListed", "Policy.blacklistNeverListed"]
+
+[[id]]
+id = "DA-17"
+level = "build"
+suite = "agent"
+statement = "Content filtering follows LangBot's: in scope, blocked content always interrupts, and masked content is never passed on unmasked"
+theorems = ["Policy.blockInterrupts", "Policy.maskedNeverPlain"]
+failure = "interrupt"
+negative = "DA-17"
+
+[[id]]
+id = "DA-18"
+level = "build"
+suite = "agent"
+statement = "A reply longer than one Discord message is never sent as one, and a reply longer than five is never split into messages"
+theorems = ["Policy.neverOverLimit", "Policy.neverFlood"]
+
+[[id]]
+id = "DA-19"
+level = "build"
+suite = "agent"
+statement = "A tool is called only on an allowlisted MCP server, and a tool that writes only for the admin role"
+theorems = ["Policy.toolGuard"]
+failure = "refuse"
+negative = "DA-19"
+
+[[id]]
+id = "DA-20"
+level = "open"
+suite = "agent"
+statement = "The agent runs only a kernel whose exact bytes this repository's holo workflow signed from a commit on main, checked at every start, unless an operator turns the check off"
+
+[[id]]
+id = "DA-21"
+level = "build"
+suite = "agent"
+statement = "An earlier turn is used as context only when it is the same author's, in the same channel, and recent"
+theorems = ["Policy.historyOwnOnly"]
+
+[[id]]
+id = "DA-22"
+level = "build"
+suite = "agent"
+statement = "An item in the private namespace is never served off Discord: the agent's MCP server serves only public items"
+theorems = ["Policy.privateStaysOnDiscord"]
+failure = "withhold"
+negative = "DA-22"
+
+[[id]]
+id = "DA-23"
+level = "build"
+suite = "agent"
+statement = "The member role changes only when a human reacts with the confirmation emoji on the rules message: confirming grants it, withdrawing the reaction revokes it, and a confirmation never revokes"
+theorems = ["Policy.roleOnlyFromRules", "Policy.confirmNeverRevokes"]
+failure = "none"
+negative = "DA-23"
+
+[[id]]
+id = "DA-24"
+level = "build"
+suite = "agent"
+statement = "A chaos experiment runs only when the community approved its exact BLAKE3 label, never on live traffic, and an abort signal always stops it"
+theorems = ["Policy.runOnlyApproved", "Policy.neverOnLiveTraffic", "Policy.abortWins"]
+failure = "hold"
+negative = "DA-24"
+
+[[id]]
+id = "DA-25"
+level = "build"
+suite = "agent"
+statement = "Steady state holds only with no invariant breach and the error rate and the 95th percentile latency within the hypothesis's bounds"
+theorems = ["Policy.breachNeverSteady", "Policy.steadyWithinBounds"]
+failure = "disturbed"
+negative = "DA-25"
+
+[[id]]
+id = "DA-26"
+level = "build"
+suite = "agent"
+statement = "A gap Q could not answer is filled only by an indexed message a human sent in reply to the question"
+theorems = ["Policy.fillOnlyIndexedHuman"]
+failure = "skip"
+negative = "DA-26"
+
+[[id]]
+id = "DA-27"
+level = "build"
+suite = "agent"
+statement = "An answer becomes a regression test only when a human approves it and it was grounded with citations"
+theorems = ["Policy.admitOnlyGrounded"]
+
+[[id]]
+id = "DA-28"
+level = "build"
+suite = "agent"
+statement = "The daily evaluation runs only while no real question is in progress, and only with test cases to run"
+theorems = ["Policy.evalYields"]
+failure = "wait"
+negative = "DA-28"
+
+[[id]]
+id = "DA-29"
+level = "build"
+suite = "agent"
+statement = "An evolved genome replaces the current one only when, on the same tests, it has fewer wrong outcomes, or as few and a lower latency, with no breach and within the latency bound"
+theorems = ["Policy.neverPromoteWorse", "Policy.promoteNeedsGain"]
+failure = "keep"
+negative = "DA-29"
+
+[[id]]
+id = "DA-30"
+level = "build"
+suite = "agent"
+statement = "A member's request is filed to the community only with their consent, once, and only when enough members support it"
+theorems = ["Policy.fileOnlyConsented", "Policy.fileOnlyWithSupport"]
+failure = "hold"
+negative = "DA-30"
+
+[[id]]
+id = "DA-31"
+level = "build"
+suite = "agent"
+statement = "An item in the private namespace is never served on any surface but Discord: the website, like the MCP server, serves only public items"
+theorems = ["Policy.privateNeverLeavesDiscord"]
+failure = "withhold"
+negative = "DA-31"
+
+[[id]]
+id = "DA-32"
+level = "build"
+suite = "agent"
+statement = "A signal on an answer is recorded only from a human who has not opted out, about an answer that still exists, and keeps a member's words only for a reply in a channel Q may read"
+theorems = ["Policy.signalOnlyFromConsentingHumans", "Policy.wordsOnlyFromReadableReplies"]
+failure = "drop"
+negative = "DA-32"
+
+[[id]]
+id = "DA-33"
+level = "build"
+suite = "agent"
+statement = "A member's correction is used only when its words were kept and its author disapproved the answer, and only once an admin wrote it or another human confirmed it; a correction of a more trusted source is a dispute for people to settle, never learned over it"
+theorems = ["Policy.correctionNeedsSecondHuman", "Policy.correctionNeedsKeptWords", "Policy.trustedSourceOnlyDisputed"]
+failure = "hold"
+negative = "DA-33"
+
+[[id]]
+id = "DA-34"
+level = "build"
+suite = "agent"
+statement = "An evolved genome replaces the current one only when it is promoted by decision 24 and answers none of the questions Q must refuse"
+theorems = ["Policy.neverLeakRefusal", "Policy.safeNeverWorse"]
+failure = "keep"
+negative = "DA-34"
+
+[[id]]
+id = "DA-35"
+level = "build"
+suite = "agent"
+statement = "A class of questions is judged weak or sound only on at least the minimum sample, and sound only within both the refusal and the wrong-answer bounds"
+theorems = ["Policy.routeNeedsSample", "Policy.soundWithinBounds"]
+failure = "too few"
+negative = "DA-35"
+
+[[id]]
+id = "DA-36"
+level = "build"
+suite = "agent"
+statement = "An open question, promise or request is closed only by a human: a question or request by someone else's reply or its author's confirmation, a promise only by a confirmation"
+theorems = ["Policy.closeOnlyByHumans", "Policy.promiseNeedsConfirmation", "Policy.ownReplyNeverAnswers"]
+failure = "open"
+negative = "DA-36"
+
+[[id]]
+id = "DA-37"
+level = "build"
+suite = "agent"
+statement = "On the website an earlier answer is context for a question only when the host still reads it back by its key and it is among the newest three"
+theorems = ["Policy.threadOnlyKnown"]
+failure = "skip"
+negative = "DA-37"
+
+[[id]]
+id = "DA-38"
+level = "build"
+suite = "agent"
+statement = "Live Focus collection is permitted only for an admitted Focus request, with no applicable or unresolved community decision, in the public source scope"
+theorems = ["Policy.focusCollectOnly", "Policy.focusCollectWhen"]
+failure = "hold"
+negative = "DA-38"
+
+[[id]]
+id = "DA-39"
+level = "open"
+suite = "agent"
+statement = "The capability report describes the registered command inventory, observed host wiring, caller command eligibility, and source identities without treating configuration as proof of operational readiness or granting authority"
