@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UOR-Foundation/q/docs/schemas/context.schema.json",
+  "title": "uor-agent/context/1",
+  "description": "The input of one turn: everything an answer is made from. Stored in the private namespace under its BLAKE3 kappa label (uor-addr, JCS + NFC), and forgotten with its author.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "schema", "kernel", "community", "request", "retrieval", "history", "decision", "author", "channel", "created"],
+  "$defs": {
+    "label": { "type": "string", "pattern": "^blake3:[0-9a-f]{64}$" }
+  },
+  "properties": {
+    "type": { "const": "context" },
+    "schema": { "const": "uor-agent/context/1" },
+    "kernel": {
+      "description": "The agent's own holo, by the BLAKE3 label of its bytes, the model identity it carries, and the commit whose signed build it is (null only when the operator turned the provenance check off).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["holo", "model", "commit"],
+      "properties": {
+        "holo": { "$ref": "#/$defs/label" },
+        "model": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "commit": { "oneOf": [{ "type": "string", "pattern": "^[0-9a-f]{40}$" }, { "type": "null" }] }
+      }
+    },
+    "community": {
+      "description": "The community pin: the signed community holo by its BLAKE3 label, and the newest commit its verified provenance names.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["holo", "commit"],
+      "properties": { "holo": { "$ref": "#/$defs/label" }, "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" } }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "trigger", "surface", "question"],
+      "properties": {
+        "command": { "enum": ["ask", "search"] },
+        "trigger": { "enum": ["mention", "replyToAgent", "slash"] },
+        "surface": { "description": "Discord, or a client of the agent's own MCP server, or a visitor to the website; off Discord only public items are served (decision 17).", "enum": ["discord", "mcp", "web"] },
+        "question": { "type": "string" },
+        "register": { "description": "On the website, an answer written to be heard. Absent for one written to be read.", "enum": ["spoken"] }
+      }
+    },
+    "history": {
+      "description": "The earlier answers this question builds on, by label, each admitted by the kernel: on Discord a reply to the agent, as the same author's, in the same channel, and recent (decision 16); on the website the answers a visitor presented by their keys, each still read back by its key and among the newest three (decision 31).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/label" }
+    },
+    "retrieval": {
+      "description": "The score band the kernel was told, and every item retrieval offered, before the kernel admitted any as a citation.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["band", "items"],
+      "properties": { "band": { "enum": ["low", "medium", "high"] }, "items": { "type": "array", "items": { "$ref": "#/$defs/label" } } }
+    },
+    "decision": {
+      "description": "The community decision asked, or null when no retrieved source is a community decision app.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["app", "inputs", "missing", "answer"],
+          "properties": {
+            "app": { "type": "string" },
+            "inputs": { "description": "Read from the question by the language model: interpretation, not fact.", "type": "object", "additionalProperties": { "type": "string" } },
+            "missing": { "type": "array", "items": { "type": "string" } },
+            "answer": { "description": "The community holo's answer; null when inputs were missing and it was not asked.", "type": ["string", "null"] }
+          }
+        }
+      ]
+    },
+    "author": { "type": "string" },
+    "channel": { "type": "string" },
+    "created": { "description": "Milliseconds since the Unix epoch.", "type": "integer" }
+  }
+}
