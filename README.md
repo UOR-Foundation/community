@@ -88,3 +88,4 @@ Use the local folder for current work. The archive preserves the original reposi
 | Current folder | Archived source | Source commit | Notes |
 | --- | --- | --- | --- |
 | [`grimoirelab-discord/`](grimoirelab-discord/) | [grimoirelab-discord](https://github.com/The-UOR-Foundation-Archive/grimoirelab-discord) | `85c81e7c9932` | App folded in from its own repository. Its own CI and site are not ported yet. |
+| [`q/`](q/) | [q](https://github.com/The-UOR-Foundation-Archive/q) | `93564861ce45` | The Q app, folded in from its own repository. Its `main` history is kept as a Git bundle; [`migration-history/`](migration-history/README.md) shows how to restore it. Its workflows under `q/.github/` don't run from a subfolder. |
