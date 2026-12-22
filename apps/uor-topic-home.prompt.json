@@ -1,0 +1,263 @@
+{
+  "schema": "prism/prompt/1",
+  "pattern": "decisionTable",
+  "goal": "Name the one home of each coordination topic of the UOR Foundation.",
+  "repository": "UOR-Foundation/community",
+  "app": {
+    "name": "uor-topic-home",
+    "title": "Canonical home per topic",
+    "purpose": "Give the single home of a topic; being a function of the topic alone, it can never name two.",
+    "fields": [
+      {
+        "name": "topic",
+        "kind": "choice",
+        "values": [
+          "community",
+          "channels",
+          "governance",
+          "prism",
+          "funding",
+          "core",
+          "aaif",
+          "ccg",
+          "nanda"
+        ],
+        "means": "the topic: UOR community, Discord channels, governance, Prism, grants and funding, core team, AAIF, W3C Credentials Community Group, NANDA"
+      }
+    ],
+    "outcomes": [
+      "discord",
+      "dotgithub",
+      "github",
+      "register",
+      "meeting",
+      "theirs"
+    ],
+    "meanings": {
+      "discord": "the main UOR Foundation Discord server",
+      "dotgithub": "issues and discussions of UOR-Foundation/.github",
+      "github": "issues of the topic's own UOR-Foundation repository",
+      "register": "the core view of the touchpoint register",
+      "meeting": "the standing working-group meeting and its one notes document",
+      "theirs": "the outside body's own list or repository; the Foundation keeps one register row that points there"
+    },
+    "rules": [
+      {
+        "when": [
+          {
+            "field": "topic",
+            "op": "is",
+            "value": "community"
+          }
+        ],
+        "then": "discord",
+        "why": "uor.foundation names Discord first among its community links, and it is the only community place with a public invite"
+      },
+      {
+        "when": [
+          {
+            "field": "topic",
+            "op": "is",
+            "value": "channels"
+          }
+        ],
+        "then": "discord",
+        "why": "the server itself is the source of its channel list; every other list is read from it"
+      },
+      {
+        "when": [
+          {
+            "field": "topic",
+            "op": "is",
+            "value": "governance"
+          }
+        ],
+        "then": "dotgithub",
+        "why": "GOVERNANCE.md and the TOC process live in UOR-Foundation/.github, and the governance register is projected from it"
+      },
+      {
+        "when": [
+          {
+            "field": "topic",
+            "op": "is",
+            "value": "prism"
+          }
+        ],
+        "then": "github",
+        "why": "CONTRIBUTING.md: improvements are proposed and shipped through issues and pull requests"
+      },
+      {
+        "when": [
+          {
+            "field": "topic",
+            "op": "is",
+            "value": "funding"
+          }
+        ],
+        "then": "register",
+        "why": "funder status is core class under uor-touchpoint-class, so its home must be a core-only view"
+      },
+      {
+        "when": [
+          {
+            "field": "topic",
+            "op": "is",
+            "value": "core"
+          }
+        ],
+        "then": "discord",
+        "why": "one place to talk for now: the core team works in the main server's private channels, and the meeting reports there"
+      }
+    ],
+    "otherwise": "theirs",
+    "otherwiseWhy": "AAIF, the W3C Credentials Community Group and NANDA run their own forums; the Foundation takes part there and does not copy them",
+    "properties": [
+      {
+        "kind": "always",
+        "when": [
+          {
+            "field": "topic",
+            "op": "is",
+            "value": "governance"
+          }
+        ],
+        "then": "dotgithub",
+        "why": "governance has one home"
+      },
+      {
+        "kind": "always",
+        "when": [
+          {
+            "field": "topic",
+            "op": "is",
+            "value": "funding"
+          }
+        ],
+        "then": "register",
+        "why": "funding status is kept only in the core view"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "topic",
+            "op": "is",
+            "value": "funding"
+          }
+        ],
+        "then": "discord",
+        "why": "funding status is never homed in a community chat"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "topic",
+            "op": "is",
+            "value": "governance"
+          }
+        ],
+        "then": "discord",
+        "why": "a governance decision is never made in chat"
+      },
+      {
+        "kind": "always",
+        "when": [
+          {
+            "field": "topic",
+            "op": "is",
+            "value": "community"
+          }
+        ],
+        "then": "discord",
+        "why": "community talk has one home"
+      }
+    ],
+    "examples": [
+      {
+        "request": "community",
+        "response": "discord"
+      },
+      {
+        "request": "channels",
+        "response": "discord"
+      },
+      {
+        "request": "governance",
+        "response": "dotgithub"
+      },
+      {
+        "request": "prism",
+        "response": "github"
+      },
+      {
+        "request": "funding",
+        "response": "register"
+      },
+      {
+        "request": "core",
+        "response": "discord"
+      },
+      {
+        "request": "aaif",
+        "response": "theirs"
+      },
+      {
+        "request": "ccg",
+        "response": "theirs"
+      },
+      {
+        "request": "nanda",
+        "response": "theirs"
+      }
+    ]
+  },
+  "stakeholders": [
+    {
+      "name": "Community participant",
+      "text": "New to the Foundation and needs the right place for a topic in one step.",
+      "concerns": [
+        "Proved guarantees"
+      ]
+    },
+    {
+      "name": "Organization Owner",
+      "text": "Needs one home per topic so a decision is recorded once.",
+      "concerns": [
+        "Proved guarantees"
+      ]
+    }
+  ],
+  "threats": [
+    {
+      "name": "Decision made in the wrong place",
+      "text": "A governance or funding matter is settled in a chat and never recorded.",
+      "stride": "repudiation",
+      "asset": "answer",
+      "likelihood": "high",
+      "impact": "major",
+      "control": {
+        "name": "One home per topic",
+        "text": "Governance is homed in .github and funding in the core view, never in a chat.",
+        "evidence": [
+          {
+            "kind": "proof",
+            "reference": "INV-001"
+          },
+          {
+            "kind": "proof",
+            "reference": "INV-002"
+          },
+          {
+            "kind": "proof",
+            "reference": "INV-003"
+          },
+          {
+            "kind": "proof",
+            "reference": "INV-004"
+          }
+        ]
+      }
+    }
+  ]
+}

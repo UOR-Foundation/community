@@ -1,0 +1,244 @@
+{
+  "schema": "prism/prompt/1",
+  "pattern": "decisionTable",
+  "goal": "Decide what one place becomes for a topic once the topic has a single home.",
+  "repository": "UOR-Foundation/community",
+  "app": {
+    "name": "uor-place-role",
+    "title": "Role of a place for its topic",
+    "purpose": "From whether the place is the topic's home, how content reaches it and its activity, say whether it is the home, a mirror, a pointer, to be retired, or must be asked about first.",
+    "fields": [
+      {
+        "name": "named",
+        "kind": "choice",
+        "values": [
+          "yes",
+          "no"
+        ],
+        "means": "whether uor-topic-home names this place as the topic's home"
+      },
+      {
+        "name": "feed",
+        "kind": "choice",
+        "values": [
+          "automatic",
+          "manual",
+          "none"
+        ],
+        "means": "how the home's content reaches the place: a bot or sync copies it, people copy it by hand, or nothing does"
+      },
+      {
+        "name": "activity",
+        "kind": "choice",
+        "values": [
+          "active",
+          "dormant",
+          "unknown"
+        ],
+        "means": "the place's status in the touchpoint register; waiting counts as active"
+      }
+    ],
+    "outcomes": [
+      "home",
+      "mirror",
+      "pointer",
+      "retire",
+      "ask"
+    ],
+    "meanings": {
+      "home": "the one place where the topic is discussed and recorded",
+      "mirror": "a read-only automatic copy of the home",
+      "pointer": "people may talk there, a pinned note names the home, and nothing is decided there",
+      "retire": "closed, with a last note that names the home",
+      "ask": "an open claim: its owner is asked before anything changes"
+    },
+    "rules": [
+      {
+        "when": [
+          {
+            "field": "named",
+            "op": "is",
+            "value": "yes"
+          }
+        ],
+        "then": "home",
+        "why": "uor-topic-home names it"
+      },
+      {
+        "when": [
+          {
+            "field": "feed",
+            "op": "is",
+            "value": "automatic"
+          }
+        ],
+        "then": "mirror",
+        "why": "an automatic copy cannot drift from its home"
+      },
+      {
+        "when": [
+          {
+            "field": "activity",
+            "op": "is",
+            "value": "unknown"
+          }
+        ],
+        "then": "ask",
+        "why": "AGENTS.md R2: an open claim is measured, not assumed; a place nobody has looked into is not closed on a guess"
+      },
+      {
+        "when": [
+          {
+            "field": "activity",
+            "op": "is",
+            "value": "dormant"
+          }
+        ],
+        "then": "retire",
+        "why": "a silent duplicate only adds places to check"
+      }
+    ],
+    "otherwise": "pointer",
+    "otherwiseWhy": "an active place that is not the home keeps its conversation and points to the home",
+    "properties": [
+      {
+        "kind": "always",
+        "when": [
+          {
+            "field": "named",
+            "op": "is",
+            "value": "yes"
+          }
+        ],
+        "then": "home",
+        "why": "the named place is the home whatever its state"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "named",
+            "op": "is",
+            "value": "no"
+          }
+        ],
+        "then": "home",
+        "why": "no other place is ever a home, so a topic has exactly one"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "activity",
+            "op": "is",
+            "value": "unknown"
+          }
+        ],
+        "then": "retire",
+        "why": "nothing is retired on an unknown"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "activity",
+            "op": "is",
+            "value": "active"
+          }
+        ],
+        "then": "retire",
+        "why": "an active place is never closed by this table"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "feed",
+            "op": "is not",
+            "value": "automatic"
+          }
+        ],
+        "then": "mirror",
+        "why": "only an automatic copy is called a mirror"
+      }
+    ],
+    "examples": [
+      {
+        "request": "yes none active",
+        "response": "home"
+      },
+      {
+        "request": "yes none unknown",
+        "response": "home"
+      },
+      {
+        "request": "no automatic active",
+        "response": "mirror"
+      },
+      {
+        "request": "no automatic dormant",
+        "response": "mirror"
+      },
+      {
+        "request": "no none unknown",
+        "response": "ask"
+      },
+      {
+        "request": "no manual unknown",
+        "response": "ask"
+      },
+      {
+        "request": "no none dormant",
+        "response": "retire"
+      },
+      {
+        "request": "no manual active",
+        "response": "pointer"
+      },
+      {
+        "request": "no none active",
+        "response": "pointer"
+      }
+    ]
+  },
+  "stakeholders": [
+    {
+      "name": "Community Moderator",
+      "text": "Runs chat places and needs to know which ones stay, point elsewhere or close.",
+      "concerns": [
+        "Proved guarantees"
+      ]
+    },
+    {
+      "name": "Community participant",
+      "text": "Needs every place to say where the topic's home is.",
+      "concerns": [
+        "Proved guarantees"
+      ]
+    }
+  ],
+  "threats": [
+    {
+      "name": "Live place closed by mistake",
+      "text": "A place whose activity nobody checked is retired while people still use it.",
+      "stride": "denialOfService",
+      "asset": "answer",
+      "likelihood": "medium",
+      "impact": "major",
+      "control": {
+        "name": "Unknown is asked, active is kept",
+        "text": "A place of unknown or active status is never retired.",
+        "evidence": [
+          {
+            "kind": "proof",
+            "reference": "INV-003"
+          },
+          {
+            "kind": "proof",
+            "reference": "INV-004"
+          }
+        ]
+      }
+    }
+  ]
+}

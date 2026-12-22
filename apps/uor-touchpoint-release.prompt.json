@@ -1,0 +1,535 @@
+{
+  "schema": "prism/prompt/1",
+  "pattern": "decisionTable",
+  "goal": "Decide whether one projection of one model statement may appear on one surface.",
+  "repository": "UOR-Foundation/community",
+  "app": {
+    "name": "uor-touchpoint-release",
+    "title": "Statement release gate",
+    "purpose": "Release a projection (a page, a post or an answer to a reader) only when the statement's class fits the surface's audience, the projection cites its one statement, its facts are unchanged, the actor's capability grant covers the act, and a post carries the named approver's approval. The table has no field for whether the actor is a person or an agent, so both get the same answer.",
+    "fields": [
+      {
+        "name": "class",
+        "kind": "choice",
+        "values": [
+          "public",
+          "members",
+          "core",
+          "withheld"
+        ],
+        "means": "the statement's class, as uor-touchpoint-class gives it for the rows it draws on"
+      },
+      {
+        "name": "audience",
+        "kind": "choice",
+        "values": [
+          "public",
+          "members",
+          "core",
+          "holder"
+        ],
+        "means": "who can read the surface: anyone, signed-in members, the core team, or only the holder of the relationship"
+      },
+      {
+        "name": "act",
+        "kind": "choice",
+        "values": [
+          "read",
+          "post"
+        ],
+        "means": "read: a generated page or an answer to a reader; post: content sent onto a channel in the Foundation's name"
+      },
+      {
+        "name": "grant",
+        "kind": "choice",
+        "values": [
+          "covers",
+          "exceeds",
+          "none"
+        ],
+        "means": "whether the actor's capability grant (prism/capabilities/1) covers this act on this surface"
+      },
+      {
+        "name": "approval",
+        "kind": "choice",
+        "values": [
+          "named",
+          "other",
+          "none"
+        ],
+        "means": "whether the approver the register names for the surface approved this exact projection"
+      },
+      {
+        "name": "trace",
+        "kind": "choice",
+        "values": [
+          "one",
+          "none"
+        ],
+        "means": "whether the projection cites exactly one model statement by its content address"
+      },
+      {
+        "name": "facts",
+        "kind": "choice",
+        "values": [
+          "same",
+          "changed"
+        ],
+        "means": "whether the projector's fact check found every clause of the projection to be a clause of the statement, unchanged"
+      }
+    ],
+    "outcomes": [
+      "release",
+      "draft",
+      "refuse"
+    ],
+    "meanings": {
+      "release": "the projection may appear on the surface",
+      "draft": "the projection is kept as a draft until the named approver approves it",
+      "refuse": "the projection must not appear on the surface"
+    },
+    "rules": [
+      {
+        "when": [
+          {
+            "field": "class",
+            "op": "is",
+            "value": "withheld"
+          },
+          {
+            "field": "audience",
+            "op": "is not",
+            "value": "holder"
+          }
+        ],
+        "then": "refuse",
+        "why": "a withheld row leaves no one but its holder"
+      },
+      {
+        "when": [
+          {
+            "field": "class",
+            "op": "is",
+            "value": "core"
+          },
+          {
+            "field": "audience",
+            "op": "is",
+            "value": "public"
+          }
+        ],
+        "then": "refuse",
+        "why": "core matters are not public"
+      },
+      {
+        "when": [
+          {
+            "field": "class",
+            "op": "is",
+            "value": "core"
+          },
+          {
+            "field": "audience",
+            "op": "is",
+            "value": "members"
+          }
+        ],
+        "then": "refuse",
+        "why": "core matters are not for the members' view"
+      },
+      {
+        "when": [
+          {
+            "field": "class",
+            "op": "is",
+            "value": "members"
+          },
+          {
+            "field": "audience",
+            "op": "is",
+            "value": "public"
+          }
+        ],
+        "then": "refuse",
+        "why": "members' matters are not public"
+      },
+      {
+        "when": [
+          {
+            "field": "trace",
+            "op": "is",
+            "value": "none"
+          }
+        ],
+        "then": "refuse",
+        "why": "AGENTS.md R1: a claim cannot acquire a second source; an untraced post is one"
+      },
+      {
+        "when": [
+          {
+            "field": "facts",
+            "op": "is",
+            "value": "changed"
+          }
+        ],
+        "then": "refuse",
+        "why": "a projection changes length, tone and format, never a fact"
+      },
+      {
+        "when": [
+          {
+            "field": "grant",
+            "op": "is not",
+            "value": "covers"
+          }
+        ],
+        "then": "refuse",
+        "why": "Prism ADR 0038: an actor acts only inside its capability grant"
+      },
+      {
+        "when": [
+          {
+            "field": "act",
+            "op": "is",
+            "value": "post"
+          },
+          {
+            "field": "approval",
+            "op": "is not",
+            "value": "named"
+          }
+        ],
+        "then": "draft",
+        "why": "uor.foundation llms.txt: ask your owner before posting anywhere public"
+      }
+    ],
+    "otherwise": "release",
+    "otherwiseWhy": "the class fits the audience, the projection is traced and unchanged, the grant covers the act, and a post is approved",
+    "properties": [
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "class",
+            "op": "is not",
+            "value": "public"
+          },
+          {
+            "field": "audience",
+            "op": "is",
+            "value": "public"
+          }
+        ],
+        "then": "release",
+        "why": "a private item never reaches a public projection"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "class",
+            "op": "is",
+            "value": "withheld"
+          },
+          {
+            "field": "audience",
+            "op": "is not",
+            "value": "holder"
+          }
+        ],
+        "then": "release",
+        "why": "a withheld item never leaves its holder"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "class",
+            "op": "is",
+            "value": "core"
+          },
+          {
+            "field": "audience",
+            "op": "is",
+            "value": "members"
+          }
+        ],
+        "then": "release",
+        "why": "a core item never reaches the members' view"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "act",
+            "op": "is",
+            "value": "post"
+          },
+          {
+            "field": "approval",
+            "op": "is not",
+            "value": "named"
+          }
+        ],
+        "then": "release",
+        "why": "nothing is posted without the named approver"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "grant",
+            "op": "is not",
+            "value": "covers"
+          }
+        ],
+        "then": "release",
+        "why": "an actor acts only inside its capability grant"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "trace",
+            "op": "is",
+            "value": "none"
+          }
+        ],
+        "then": "release",
+        "why": "every released projection traces to one model statement"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "facts",
+            "op": "is",
+            "value": "changed"
+          }
+        ],
+        "then": "release",
+        "why": "a projection never changes a fact"
+      },
+      {
+        "kind": "always",
+        "when": [
+          {
+            "field": "facts",
+            "op": "is",
+            "value": "changed"
+          }
+        ],
+        "then": "refuse",
+        "why": "a changed fact is refused, not drafted"
+      }
+    ],
+    "examples": [
+      {
+        "request": "public public post covers named one same",
+        "response": "release"
+      },
+      {
+        "request": "public public read covers none one same",
+        "response": "release"
+      },
+      {
+        "request": "public public post covers none one same",
+        "response": "draft"
+      },
+      {
+        "request": "public public post covers other one same",
+        "response": "draft"
+      },
+      {
+        "request": "members public read covers none one same",
+        "response": "refuse"
+      },
+      {
+        "request": "core public post covers named one same",
+        "response": "refuse"
+      },
+      {
+        "request": "core members read covers none one same",
+        "response": "refuse"
+      },
+      {
+        "request": "withheld core read covers none one same",
+        "response": "refuse"
+      },
+      {
+        "request": "withheld holder read covers none one same",
+        "response": "release"
+      },
+      {
+        "request": "core core read covers none one same",
+        "response": "release"
+      },
+      {
+        "request": "public public post exceeds named one same",
+        "response": "refuse"
+      },
+      {
+        "request": "public public read none none one same",
+        "response": "refuse"
+      },
+      {
+        "request": "public public post covers named none same",
+        "response": "refuse"
+      },
+      {
+        "request": "public public post covers named one changed",
+        "response": "refuse"
+      },
+      {
+        "request": "members members post covers named one same",
+        "response": "release"
+      }
+    ]
+  },
+  "stakeholders": [
+    {
+      "name": "Organization Owner",
+      "text": "Needs nothing sent in the Foundation's name without the named approver, and no private item in a public place.",
+      "concerns": [
+        "Proved guarantees"
+      ]
+    },
+    {
+      "name": "Agent contributor",
+      "text": "Reads and drafts through MCP under the same table as a person, inside its capability grant.",
+      "concerns": [
+        "Proved guarantees"
+      ]
+    },
+    {
+      "name": "Community participant",
+      "text": "Reads posts and needs each one to match the Foundation's one statement.",
+      "concerns": [
+        "Proved guarantees"
+      ]
+    }
+  ],
+  "threats": [
+    {
+      "name": "Private item posted publicly",
+      "text": "A core or withheld statement is projected onto a public surface.",
+      "stride": "informationDisclosure",
+      "asset": "answer",
+      "likelihood": "medium",
+      "impact": "critical",
+      "control": {
+        "name": "Class fits audience",
+        "text": "No statement whose class is not public is released to a public audience.",
+        "evidence": [
+          {
+            "kind": "proof",
+            "reference": "INV-001"
+          },
+          {
+            "kind": "proof",
+            "reference": "INV-002"
+          },
+          {
+            "kind": "proof",
+            "reference": "INV-003"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Unapproved post",
+      "text": "A person or an agent posts in the Foundation's name without the named approver.",
+      "stride": "elevationOfPrivilege",
+      "asset": "answer",
+      "likelihood": "high",
+      "impact": "major",
+      "control": {
+        "name": "Approver and grant",
+        "text": "A post without the named approver is a draft; an act outside the grant is refused.",
+        "evidence": [
+          {
+            "kind": "proof",
+            "reference": "INV-004"
+          },
+          {
+            "kind": "proof",
+            "reference": "INV-005"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fact drift between platforms",
+      "text": "Two platforms carry different facts for the same announcement.",
+      "stride": "tampering",
+      "asset": "answer",
+      "likelihood": "high",
+      "impact": "major",
+      "control": {
+        "name": "Trace and fact check",
+        "text": "An untraced projection or one whose facts changed is refused.",
+        "evidence": [
+          {
+            "kind": "proof",
+            "reference": "INV-006"
+          },
+          {
+            "kind": "proof",
+            "reference": "INV-007"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fact check wrong",
+      "text": "The projector reports facts as same when a clause was altered.",
+      "stride": "tampering",
+      "asset": "request",
+      "likelihood": "low",
+      "impact": "major",
+      "accepted": "The table decides from the fact check's result; the check itself is a byte comparison in touchpoints/project.mjs with a planted-defect test, not a theorem."
+    }
+  ],
+  "axioms": {
+    "inv001Holds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inv002Holds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inv003Holds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inv004Holds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inv005Holds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inv006Holds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inv007Holds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inv008Holds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
