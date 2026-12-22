@@ -83,9 +83,8 @@ Planted defect for `CP-01`: the emitted `oscal/component-definition.json` with `
 
 ## Repositories folded in
 
-These repositories now live in folders here, with their history, as part of the organization consolidation in
-[UOR-Foundation/RHA-temp#3](https://github.com/UOR-Foundation/RHA-temp/issues/3).
+Use the local folder for current work. The archive preserves the original repository at the time of migration.
 
-| Folder | Came from | Source commit | Notes |
+| Current folder | Archived source | Source commit | Notes |
 | --- | --- | --- | --- |
-| [`grimoirelab-discord/`](grimoirelab-discord/) | [UOR-Foundation/grimoirelab-discord](https://github.com/UOR-Foundation/grimoirelab-discord) | `85c81e7c9932` | App folded in from its own repository. Its own CI and site are not ported yet. |
+| [`grimoirelab-discord/`](grimoirelab-discord/) | [grimoirelab-discord](https://github.com/The-UOR-Foundation-Archive/grimoirelab-discord) | `85c81e7c9932` | App folded in from its own repository. Its own CI and site are not ported yet. |
