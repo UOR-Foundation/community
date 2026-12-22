@@ -1,0 +1,261 @@
+{
+  "schema": "prism/prompt/1",
+  "pattern": "decisionTable",
+  "goal": "Decide which phase of the coordination plan the UOR Foundation is in.",
+  "repository": "UOR-Foundation/community",
+  "app": {
+    "name": "uor-plan-phase",
+    "title": "Phase of the coordination plan",
+    "purpose": "Three phases, each ended by one gate that can be checked. Phase one ends when the Organization Owner has adopted and logged the model. Phase two ends when the public view is published on Prism. Phase three ends when the community home has moved and no single server is needed.",
+    "fields": [
+      {
+        "name": "adopted",
+        "kind": "choice",
+        "values": [
+          "no",
+          "yes"
+        ],
+        "means": "the Organization Owner has adopted and logged the homes, the approvers and the brand, and the model is in the community repository"
+      },
+      {
+        "name": "published",
+        "kind": "choice",
+        "values": [
+          "no",
+          "yes"
+        ],
+        "means": "the public view is published under uor://uor.foundation and reached by portal and MCP"
+      },
+      {
+        "name": "home",
+        "kind": "choice",
+        "values": [
+          "no",
+          "yes"
+        ],
+        "means": "Prism passes uor-home-eligibility and the community home has moved there"
+      },
+      {
+        "name": "holders",
+        "kind": "choice",
+        "values": [
+          "no",
+          "yes"
+        ],
+        "means": "more than one node serves the namespace, several holders keep the objects, and approvals are threshold signatures"
+      }
+    ],
+    "outcomes": [
+      "one",
+      "two",
+      "three",
+      "done"
+    ],
+    "meanings": {
+      "one": "phase one, align: adopt and commit the model",
+      "two": "phase two, front door: publish on Prism",
+      "three": "phase three, decentralise: move the home and remove every single point",
+      "done": "the end state is reached"
+    },
+    "rules": [
+      {
+        "when": [
+          {
+            "field": "adopted",
+            "op": "is",
+            "value": "no"
+          }
+        ],
+        "then": "one",
+        "why": "nothing is published before the Organization Owner adopts it"
+      },
+      {
+        "when": [
+          {
+            "field": "published",
+            "op": "is",
+            "value": "no"
+          }
+        ],
+        "then": "two",
+        "why": "nothing moves to Prism before the public view is there"
+      },
+      {
+        "when": [
+          {
+            "field": "home",
+            "op": "is",
+            "value": "no"
+          }
+        ],
+        "then": "three",
+        "why": "the home moves only when Prism passes the home test"
+      },
+      {
+        "when": [
+          {
+            "field": "holders",
+            "op": "is",
+            "value": "no"
+          }
+        ],
+        "then": "three",
+        "why": "one node or one holder is still a single point"
+      }
+    ],
+    "otherwise": "done",
+    "otherwiseWhy": "adopted, published, the home moved and no single point left",
+    "properties": [
+      {
+        "kind": "always",
+        "when": [
+          {
+            "field": "adopted",
+            "op": "is",
+            "value": "no"
+          }
+        ],
+        "then": "one",
+        "why": "without adoption the plan is always in phase one"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "published",
+            "op": "is",
+            "value": "no"
+          }
+        ],
+        "then": "three",
+        "why": "phase three never starts before publication"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "published",
+            "op": "is",
+            "value": "no"
+          }
+        ],
+        "then": "done",
+        "why": "the end state is never claimed before publication"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "home",
+            "op": "is",
+            "value": "no"
+          }
+        ],
+        "then": "done",
+        "why": "the end state is never claimed while the home is elsewhere"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "holders",
+            "op": "is",
+            "value": "no"
+          }
+        ],
+        "then": "done",
+        "why": "the end state is never claimed while a single point remains"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "adopted",
+            "op": "is",
+            "value": "no"
+          }
+        ],
+        "then": "done",
+        "why": "the end state is never claimed without adoption"
+      }
+    ],
+    "examples": [
+      {
+        "request": "no no no no",
+        "response": "one"
+      },
+      {
+        "request": "no yes yes yes",
+        "response": "one"
+      },
+      {
+        "request": "yes no no no",
+        "response": "two"
+      },
+      {
+        "request": "yes no yes yes",
+        "response": "two"
+      },
+      {
+        "request": "yes yes no no",
+        "response": "three"
+      },
+      {
+        "request": "yes yes yes no",
+        "response": "three"
+      },
+      {
+        "request": "yes yes no yes",
+        "response": "three"
+      },
+      {
+        "request": "yes yes yes yes",
+        "response": "done"
+      }
+    ]
+  },
+  "stakeholders": [
+    {
+      "name": "Organization Owner",
+      "text": "Answers for what is said and shown in the Foundation's name.",
+      "concerns": [
+        "Proved guarantees"
+      ]
+    },
+    {
+      "name": "Reader",
+      "text": "Needs the Foundation to sound and look the same everywhere, and to say only what it can show.",
+      "concerns": [
+        "Proved guarantees"
+      ]
+    }
+  ],
+  "threats": [
+    {
+      "name": "Premature claim",
+      "text": "The Foundation is said to be decentralised, or on Prism, before it is.",
+      "stride": "spoofing",
+      "asset": "answer",
+      "likelihood": "medium",
+      "impact": "major",
+      "control": {
+        "name": "Phase by gate",
+        "text": "A phase ends only when its gate is met.",
+        "evidence": [
+          {
+            "kind": "proof",
+            "reference": "INV-003"
+          },
+          {
+            "kind": "proof",
+            "reference": "INV-004"
+          },
+          {
+            "kind": "proof",
+            "reference": "INV-005"
+          }
+        ]
+      }
+    }
+  ]
+}

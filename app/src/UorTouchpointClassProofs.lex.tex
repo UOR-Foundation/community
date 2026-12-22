@@ -1,0 +1,352 @@
+\begin{lexlean}{UorTouchpointClassProofs}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{UorTouchpointClass}
+\title{Text application model}
+\begin{semanticmodule}
+definition{
+  name: breaksInv001,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  result: Bool,
+  body: ((((((project request kind) <? 6) && ((project request reach) <? 4)) && ((project request basis) <? 2)) && ((project request kind) =? (UorTouchpointClass::uorTouchpointClassKindPerson))) && ((UorTouchpointClass::uorTouchpointClassJudge request) =? (UorTouchpointClass::uorTouchpointClassAnswerPublic)))
+}
+
+theorem{
+  name: inv001Holds,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  statement: ((breaksInv001 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointClass::uorTouchpointClassAnswerCore,
+      UorTouchpointClass::uorTouchpointClassAnswerMembers,
+      UorTouchpointClass::uorTouchpointClassAnswerPublic,
+      UorTouchpointClass::uorTouchpointClassAnswerWithheld,
+      UorTouchpointClass::uorTouchpointClassBasisConfirmed,
+      UorTouchpointClass::uorTouchpointClassBasisGuessed,
+      UorTouchpointClass::uorTouchpointClassJudge,
+      UorTouchpointClass::uorTouchpointClassKindForum,
+      UorTouchpointClass::uorTouchpointClassKindFunder,
+      UorTouchpointClass::uorTouchpointClassKindInternal,
+      UorTouchpointClass::uorTouchpointClassKindOwned,
+      UorTouchpointClass::uorTouchpointClassKindPartner,
+      UorTouchpointClass::uorTouchpointClassKindPerson,
+      UorTouchpointClass::uorTouchpointClassReachDirect,
+      UorTouchpointClass::uorTouchpointClassReachInvited,
+      UorTouchpointClass::uorTouchpointClassReachMembers,
+      UorTouchpointClass::uorTouchpointClassReachWorld,
+      UorTouchpointClass::uorTouchpointClassRule1,
+      UorTouchpointClass::uorTouchpointClassRule2,
+      UorTouchpointClass::uorTouchpointClassRule3,
+      UorTouchpointClass::uorTouchpointClassRule4,
+      UorTouchpointClass::uorTouchpointClassRule5,
+      UorTouchpointClass::uorTouchpointClassRule6,
+      UorTouchpointClass::uorTouchpointClassRule7,
+      breaksInv001
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv002,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  result: Bool,
+  body: ((((((project request kind) <? 6) && ((project request reach) <? 4)) && ((project request basis) <? 2)) && ((project request reach) =? (UorTouchpointClass::uorTouchpointClassReachDirect))) && ((UorTouchpointClass::uorTouchpointClassJudge request) =? (UorTouchpointClass::uorTouchpointClassAnswerPublic)))
+}
+
+theorem{
+  name: inv002Holds,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  statement: ((breaksInv002 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointClass::uorTouchpointClassAnswerCore,
+      UorTouchpointClass::uorTouchpointClassAnswerMembers,
+      UorTouchpointClass::uorTouchpointClassAnswerPublic,
+      UorTouchpointClass::uorTouchpointClassAnswerWithheld,
+      UorTouchpointClass::uorTouchpointClassBasisConfirmed,
+      UorTouchpointClass::uorTouchpointClassBasisGuessed,
+      UorTouchpointClass::uorTouchpointClassJudge,
+      UorTouchpointClass::uorTouchpointClassKindForum,
+      UorTouchpointClass::uorTouchpointClassKindFunder,
+      UorTouchpointClass::uorTouchpointClassKindInternal,
+      UorTouchpointClass::uorTouchpointClassKindOwned,
+      UorTouchpointClass::uorTouchpointClassKindPartner,
+      UorTouchpointClass::uorTouchpointClassKindPerson,
+      UorTouchpointClass::uorTouchpointClassReachDirect,
+      UorTouchpointClass::uorTouchpointClassReachInvited,
+      UorTouchpointClass::uorTouchpointClassReachMembers,
+      UorTouchpointClass::uorTouchpointClassReachWorld,
+      UorTouchpointClass::uorTouchpointClassRule1,
+      UorTouchpointClass::uorTouchpointClassRule2,
+      UorTouchpointClass::uorTouchpointClassRule3,
+      UorTouchpointClass::uorTouchpointClassRule4,
+      UorTouchpointClass::uorTouchpointClassRule5,
+      UorTouchpointClass::uorTouchpointClassRule6,
+      UorTouchpointClass::uorTouchpointClassRule7,
+      breaksInv002
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv003,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  result: Bool,
+  body: ((((((project request kind) <? 6) && ((project request reach) <? 4)) && ((project request basis) <? 2)) && ((project request kind) =? (UorTouchpointClass::uorTouchpointClassKindFunder))) && ((UorTouchpointClass::uorTouchpointClassJudge request) =? (UorTouchpointClass::uorTouchpointClassAnswerPublic)))
+}
+
+theorem{
+  name: inv003Holds,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  statement: ((breaksInv003 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointClass::uorTouchpointClassAnswerCore,
+      UorTouchpointClass::uorTouchpointClassAnswerMembers,
+      UorTouchpointClass::uorTouchpointClassAnswerPublic,
+      UorTouchpointClass::uorTouchpointClassAnswerWithheld,
+      UorTouchpointClass::uorTouchpointClassBasisConfirmed,
+      UorTouchpointClass::uorTouchpointClassBasisGuessed,
+      UorTouchpointClass::uorTouchpointClassJudge,
+      UorTouchpointClass::uorTouchpointClassKindForum,
+      UorTouchpointClass::uorTouchpointClassKindFunder,
+      UorTouchpointClass::uorTouchpointClassKindInternal,
+      UorTouchpointClass::uorTouchpointClassKindOwned,
+      UorTouchpointClass::uorTouchpointClassKindPartner,
+      UorTouchpointClass::uorTouchpointClassKindPerson,
+      UorTouchpointClass::uorTouchpointClassReachDirect,
+      UorTouchpointClass::uorTouchpointClassReachInvited,
+      UorTouchpointClass::uorTouchpointClassReachMembers,
+      UorTouchpointClass::uorTouchpointClassReachWorld,
+      UorTouchpointClass::uorTouchpointClassRule1,
+      UorTouchpointClass::uorTouchpointClassRule2,
+      UorTouchpointClass::uorTouchpointClassRule3,
+      UorTouchpointClass::uorTouchpointClassRule4,
+      UorTouchpointClass::uorTouchpointClassRule5,
+      UorTouchpointClass::uorTouchpointClassRule6,
+      UorTouchpointClass::uorTouchpointClassRule7,
+      breaksInv003
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv004,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  result: Bool,
+  body: ((((((project request kind) <? 6) && ((project request reach) <? 4)) && ((project request basis) <? 2)) && ((project request basis) =? (UorTouchpointClass::uorTouchpointClassBasisGuessed))) && ((UorTouchpointClass::uorTouchpointClassJudge request) =? (UorTouchpointClass::uorTouchpointClassAnswerPublic)))
+}
+
+theorem{
+  name: inv004Holds,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  statement: ((breaksInv004 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointClass::uorTouchpointClassAnswerCore,
+      UorTouchpointClass::uorTouchpointClassAnswerMembers,
+      UorTouchpointClass::uorTouchpointClassAnswerPublic,
+      UorTouchpointClass::uorTouchpointClassAnswerWithheld,
+      UorTouchpointClass::uorTouchpointClassBasisConfirmed,
+      UorTouchpointClass::uorTouchpointClassBasisGuessed,
+      UorTouchpointClass::uorTouchpointClassJudge,
+      UorTouchpointClass::uorTouchpointClassKindForum,
+      UorTouchpointClass::uorTouchpointClassKindFunder,
+      UorTouchpointClass::uorTouchpointClassKindInternal,
+      UorTouchpointClass::uorTouchpointClassKindOwned,
+      UorTouchpointClass::uorTouchpointClassKindPartner,
+      UorTouchpointClass::uorTouchpointClassKindPerson,
+      UorTouchpointClass::uorTouchpointClassReachDirect,
+      UorTouchpointClass::uorTouchpointClassReachInvited,
+      UorTouchpointClass::uorTouchpointClassReachMembers,
+      UorTouchpointClass::uorTouchpointClassReachWorld,
+      UorTouchpointClass::uorTouchpointClassRule1,
+      UorTouchpointClass::uorTouchpointClassRule2,
+      UorTouchpointClass::uorTouchpointClassRule3,
+      UorTouchpointClass::uorTouchpointClassRule4,
+      UorTouchpointClass::uorTouchpointClassRule5,
+      UorTouchpointClass::uorTouchpointClassRule6,
+      UorTouchpointClass::uorTouchpointClassRule7,
+      breaksInv004
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv005,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  result: Bool,
+  body: ((((((project request kind) <? 6) && ((project request reach) <? 4)) && ((project request basis) <? 2)) && ((project request kind) =? (UorTouchpointClass::uorTouchpointClassKindInternal))) && ((UorTouchpointClass::uorTouchpointClassJudge request) =? (UorTouchpointClass::uorTouchpointClassAnswerPublic)))
+}
+
+theorem{
+  name: inv005Holds,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  statement: ((breaksInv005 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointClass::uorTouchpointClassAnswerCore,
+      UorTouchpointClass::uorTouchpointClassAnswerMembers,
+      UorTouchpointClass::uorTouchpointClassAnswerPublic,
+      UorTouchpointClass::uorTouchpointClassAnswerWithheld,
+      UorTouchpointClass::uorTouchpointClassBasisConfirmed,
+      UorTouchpointClass::uorTouchpointClassBasisGuessed,
+      UorTouchpointClass::uorTouchpointClassJudge,
+      UorTouchpointClass::uorTouchpointClassKindForum,
+      UorTouchpointClass::uorTouchpointClassKindFunder,
+      UorTouchpointClass::uorTouchpointClassKindInternal,
+      UorTouchpointClass::uorTouchpointClassKindOwned,
+      UorTouchpointClass::uorTouchpointClassKindPartner,
+      UorTouchpointClass::uorTouchpointClassKindPerson,
+      UorTouchpointClass::uorTouchpointClassReachDirect,
+      UorTouchpointClass::uorTouchpointClassReachInvited,
+      UorTouchpointClass::uorTouchpointClassReachMembers,
+      UorTouchpointClass::uorTouchpointClassReachWorld,
+      UorTouchpointClass::uorTouchpointClassRule1,
+      UorTouchpointClass::uorTouchpointClassRule2,
+      UorTouchpointClass::uorTouchpointClassRule3,
+      UorTouchpointClass::uorTouchpointClassRule4,
+      UorTouchpointClass::uorTouchpointClassRule5,
+      UorTouchpointClass::uorTouchpointClassRule6,
+      UorTouchpointClass::uorTouchpointClassRule7,
+      breaksInv005
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv006,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  result: Bool,
+  body: ((((((project request kind) <? 6) && ((project request reach) <? 4)) && ((project request basis) <? 2)) && (not ((project request reach) =? (UorTouchpointClass::uorTouchpointClassReachWorld)))) && ((UorTouchpointClass::uorTouchpointClassJudge request) =? (UorTouchpointClass::uorTouchpointClassAnswerPublic)))
+}
+
+theorem{
+  name: inv006Holds,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  statement: ((breaksInv006 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointClass::uorTouchpointClassAnswerCore,
+      UorTouchpointClass::uorTouchpointClassAnswerMembers,
+      UorTouchpointClass::uorTouchpointClassAnswerPublic,
+      UorTouchpointClass::uorTouchpointClassAnswerWithheld,
+      UorTouchpointClass::uorTouchpointClassBasisConfirmed,
+      UorTouchpointClass::uorTouchpointClassBasisGuessed,
+      UorTouchpointClass::uorTouchpointClassJudge,
+      UorTouchpointClass::uorTouchpointClassKindForum,
+      UorTouchpointClass::uorTouchpointClassKindFunder,
+      UorTouchpointClass::uorTouchpointClassKindInternal,
+      UorTouchpointClass::uorTouchpointClassKindOwned,
+      UorTouchpointClass::uorTouchpointClassKindPartner,
+      UorTouchpointClass::uorTouchpointClassKindPerson,
+      UorTouchpointClass::uorTouchpointClassReachDirect,
+      UorTouchpointClass::uorTouchpointClassReachInvited,
+      UorTouchpointClass::uorTouchpointClassReachMembers,
+      UorTouchpointClass::uorTouchpointClassReachWorld,
+      UorTouchpointClass::uorTouchpointClassRule1,
+      UorTouchpointClass::uorTouchpointClassRule2,
+      UorTouchpointClass::uorTouchpointClassRule3,
+      UorTouchpointClass::uorTouchpointClassRule4,
+      UorTouchpointClass::uorTouchpointClassRule5,
+      UorTouchpointClass::uorTouchpointClassRule6,
+      UorTouchpointClass::uorTouchpointClassRule7,
+      breaksInv006
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv007,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  result: Bool,
+  body: ((((((project request kind) <? 6) && ((project request reach) <? 4)) && ((project request basis) <? 2)) && ((project request kind) =? (UorTouchpointClass::uorTouchpointClassKindFunder))) && ((UorTouchpointClass::uorTouchpointClassJudge request) =? (UorTouchpointClass::uorTouchpointClassAnswerMembers)))
+}
+
+theorem{
+  name: inv007Holds,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  statement: ((breaksInv007 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointClass::uorTouchpointClassAnswerCore,
+      UorTouchpointClass::uorTouchpointClassAnswerMembers,
+      UorTouchpointClass::uorTouchpointClassAnswerPublic,
+      UorTouchpointClass::uorTouchpointClassAnswerWithheld,
+      UorTouchpointClass::uorTouchpointClassBasisConfirmed,
+      UorTouchpointClass::uorTouchpointClassBasisGuessed,
+      UorTouchpointClass::uorTouchpointClassJudge,
+      UorTouchpointClass::uorTouchpointClassKindForum,
+      UorTouchpointClass::uorTouchpointClassKindFunder,
+      UorTouchpointClass::uorTouchpointClassKindInternal,
+      UorTouchpointClass::uorTouchpointClassKindOwned,
+      UorTouchpointClass::uorTouchpointClassKindPartner,
+      UorTouchpointClass::uorTouchpointClassKindPerson,
+      UorTouchpointClass::uorTouchpointClassReachDirect,
+      UorTouchpointClass::uorTouchpointClassReachInvited,
+      UorTouchpointClass::uorTouchpointClassReachMembers,
+      UorTouchpointClass::uorTouchpointClassReachWorld,
+      UorTouchpointClass::uorTouchpointClassRule1,
+      UorTouchpointClass::uorTouchpointClassRule2,
+      UorTouchpointClass::uorTouchpointClassRule3,
+      UorTouchpointClass::uorTouchpointClassRule4,
+      UorTouchpointClass::uorTouchpointClassRule5,
+      UorTouchpointClass::uorTouchpointClassRule6,
+      UorTouchpointClass::uorTouchpointClassRule7,
+      breaksInv007
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv008,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  result: Bool,
+  body: ((((((project request kind) <? 6) && ((project request reach) <? 4)) && ((project request basis) <? 2)) && ((project request kind) =? (UorTouchpointClass::uorTouchpointClassKindPerson))) && (not ((UorTouchpointClass::uorTouchpointClassJudge request) =? (UorTouchpointClass::uorTouchpointClassAnswerWithheld))))
+}
+
+theorem{
+  name: inv008Holds,
+  parameters: [request : UorTouchpointClass::UorTouchpointClassRequest],
+  statement: ((breaksInv008 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointClass::uorTouchpointClassAnswerCore,
+      UorTouchpointClass::uorTouchpointClassAnswerMembers,
+      UorTouchpointClass::uorTouchpointClassAnswerPublic,
+      UorTouchpointClass::uorTouchpointClassAnswerWithheld,
+      UorTouchpointClass::uorTouchpointClassBasisConfirmed,
+      UorTouchpointClass::uorTouchpointClassBasisGuessed,
+      UorTouchpointClass::uorTouchpointClassJudge,
+      UorTouchpointClass::uorTouchpointClassKindForum,
+      UorTouchpointClass::uorTouchpointClassKindFunder,
+      UorTouchpointClass::uorTouchpointClassKindInternal,
+      UorTouchpointClass::uorTouchpointClassKindOwned,
+      UorTouchpointClass::uorTouchpointClassKindPartner,
+      UorTouchpointClass::uorTouchpointClassKindPerson,
+      UorTouchpointClass::uorTouchpointClassReachDirect,
+      UorTouchpointClass::uorTouchpointClassReachInvited,
+      UorTouchpointClass::uorTouchpointClassReachMembers,
+      UorTouchpointClass::uorTouchpointClassReachWorld,
+      UorTouchpointClass::uorTouchpointClassRule1,
+      UorTouchpointClass::uorTouchpointClassRule2,
+      UorTouchpointClass::uorTouchpointClassRule3,
+      UorTouchpointClass::uorTouchpointClassRule4,
+      UorTouchpointClass::uorTouchpointClassRule5,
+      UorTouchpointClass::uorTouchpointClassRule6,
+      UorTouchpointClass::uorTouchpointClassRule7,
+      breaksInv008
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+\end{semanticmodule}
+\end{lexlean}
