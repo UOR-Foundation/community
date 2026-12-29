@@ -15,7 +15,8 @@ Individual GitHub organization Owner memberships are **NOT_VERIFIED**.
 The live `.github/CODEOWNERS` file declares
 [@afflom](https://github.com/afflom) for the default `*` pattern.
 
-This does not prove that GitHub enforces approving CODEOWNERS reviews.
+This does not prove that GitHub enforces approving CODEOWNERS reviews. The file was
+read again on 2026-12-29.
 
 ## Verified GitHub administrators
 
