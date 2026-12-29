@@ -10,7 +10,7 @@ Repository: `UOR-Foundation/q`, folded into `UOR-Foundation/community` as `q/` a
 | @Knapp-Kevin | Contributor | Contributions and maintenance collaboration |
 | @afflom | Contributor | Contributions and maintenance collaboration |
 
-The code-owner designation is confirmed in [PR #2](https://github.com/The-UOR-Foundation-Archive/q/pull/2). It does not apply from this directory: the root [CODEOWNERS](../.github/CODEOWNERS) routes reviews to @afflom. The initial commit [aa6793c](https://github.com/The-UOR-Foundation-Archive/q/commit/aa6793c6a59705c2fe4b9fc00e479d58b72f8702) corroborates original project authorship. The repository creation actor was not independently available from the audit log.
+The code-owner designation is confirmed in [PR #2](https://github.com/The-UOR-Foundation-Archive/q/pull/2). It does not apply from this directory: the root [CODEOWNERS](../.github/CODEOWNERS) routes reviews of `q/` to @trinityinvestor. The initial commit [aa6793c](https://github.com/The-UOR-Foundation-Archive/q/commit/aa6793c6a59705c2fe4b9fc00e479d58b72f8702) corroborates original project authorship. The repository creation actor was not independently available from the audit log.
 
 The contributor designation does not appoint a maintainer with delegated policy, merge, or amendment authority. Formal maintainer scopes remain NOT_ESTABLISHED until separately confirmed. Foundation organization-owner authority remains unchanged.
 

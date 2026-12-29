@@ -13,7 +13,11 @@ Individual GitHub organization Owner memberships are **NOT_VERIFIED**.
 ## Declared code ownership
 
 The live `.github/CODEOWNERS` file declares
-[@afflom](https://github.com/afflom) for the default `*` pattern.
+[@afflom](https://github.com/afflom) for the default `*` pattern and
+[@trinityinvestor](https://github.com/trinityinvestor) for `q/`, as the review
+contact named in
+[D16](https://github.com/UOR-Foundation/.github/blob/main/toc/decisions.md) of
+the Foundation's decision log.
 
 This does not prove that GitHub enforces approving CODEOWNERS reviews. The file was
 read again on 2026-12-29.
