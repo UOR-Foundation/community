@@ -1,6 +1,6 @@
 # Q default-branch enforcement proposal
 
-**State:** PROPOSED ONLY. This is a disabled GitHub repository-ruleset request and a deployment/verification checklist, **not evidence that any setting exists**. It neither appoints a maintainer nor approves a security exception. See [governance issue #6](https://github.com/UOR-Foundation/q/issues/6), [draft CODEOWNERS PR #2](https://github.com/UOR-Foundation/q/pull/2), and [Foundation tracker #19](https://github.com/UOR-Foundation/.github/issues/19).
+**State:** PROPOSED ONLY. This is a disabled GitHub repository-ruleset request and a deployment/verification checklist, **not evidence that any setting exists**. It concerned the default branch of the former `UOR-Foundation/q` repository, which was archived on 2026-12-21, so it can no longer be applied as written; the text below is kept as a record. It neither appoints a maintainer nor approves a security exception. See [governance issue #6](https://github.com/UOR-Foundation/q/issues/6), [draft CODEOWNERS PR #2](https://github.com/UOR-Foundation/q/pull/2), and [Foundation tracker #19](https://github.com/UOR-Foundation/.github/issues/19).
 
 ## Observed before state
 
@@ -18,7 +18,7 @@ At prior proposal head `2338eec819f891cef2dfdbe5c4d9a6dc80450da3`, [run 45521326
 
 Payload: [disabled creation request](q-main-ruleset.json). Apply to `refs/heads/main` only; no broad bypass actors. Reject direct pushes, deletion and non-fast-forward changes; require a pull request and the exact `verify` context **from app 15368** with strict up-to-date base checks. Proposed approval count is **0 only as the current Foundation baseline**, pending authenticated owner decision. This is not approval of zero reviews as good long-term security practice. A formally accepted owner may choose a stricter approval requirement, but must first establish who has independent review authority and ensure a practical non-self-review path.
 
-**Important:** Existing users `@afflom` and `@humuhumu33` currently have `admin` collaborator permissions. Those permissions and authored commits do not establish formal appointments. Q's `GOVERNANCE.md` still says owner, review, amendment, and exception authority `NOT_ESTABLISHED`; `SECURITY.md` still lacks verified private reporting. This file does not resolve either. Require explicit owner acceptance of the settings and owner identities before activation.
+**Important:** Existing users `@afflom` and `@trinityinvestor` currently have `admin` collaborator permissions. Those permissions and authored commits do not establish formal appointments. Q's `GOVERNANCE.md` still says owner, review, amendment, and exception authority `NOT_ESTABLISHED`; `SECURITY.md` still lacks verified private reporting. This file does not resolve either. Require explicit owner acceptance of the settings and owner identities before activation.
 
 ## Owner-only installation and verification
 

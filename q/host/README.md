@@ -54,11 +54,11 @@ npm start
 
 `bench/stress.ts` runs the real pipeline, model, embeddings, index and community holo over `bench/questions.json` (grounded, decision, unanswerable, off-topic, injection, invented, empty and very long questions, each with the outcome a correct answer has), one at a time and then as a burst, and prints each answer, its stage timings and a summary. Run it against a copy of the data: each turn writes its records.
 
-At start the host checks that the kernel's exact bytes are a build `UOR-Foundation/q`'s `holo.yml` signed from `main`, and refuses to run otherwise. A build of a published commit passes, because the build is reproducible. A model you changed and have not published does not: set `KERNEL_PROVENANCE=off` for that, on your own machine only.
+At start the host checks that the kernel's exact bytes are a build `UOR-Foundation/q`'s `holo.yml` signed from `main`, and refuses to run otherwise. That workflow ran in the former repository and does not run from `community/q/`, so a kernel changed here is not signed. A build of a published commit passes, because the build is reproducible. A model you changed and have not published does not: set `KERNEL_PROVENANCE=off` for that, on your own machine only.
 
 ## Deploy
 
-On one machine with Docker, from the repository root:
+On one machine with Docker, from the `q/` directory:
 
 ```bash
 npx prism-code@0.11.2 build && npx prism-code@0.11.2 verify
@@ -69,7 +69,7 @@ docker compose -f host/docker-compose.yml run --rm agent node --no-warnings src/
 
 ### Verify the running host
 
-The `host-identity` startup log and Discord capability report contain a SHA-256 fingerprint of the package files copied by the Dockerfile. Compare it to the `Host package fingerprint` step in CI for the intended exact revision, or compute it from a clean checkout:
+The `host-identity` startup log and Discord capability report contain a SHA-256 fingerprint of the package files copied by the Dockerfile. Compare it to the value for the intended exact revision, computed from the `q/` directory of a clean checkout (the former repository's CI printed it in its `Host package fingerprint` step):
 
 ```bash
 node --no-warnings --input-type=module -e "import { measureHostFiles } from './host/src/host-identity.ts'; console.log(JSON.stringify(measureHostFiles(process.cwd())))"

@@ -4,6 +4,13 @@ This directory records public role evidence and does not grant permissions.
 
 See [UOR Foundation maintainers][directory] for central governance evidence.
 
+Repository: `UOR-Foundation/grimoirelab-discord`, folded into
+`UOR-Foundation/community` as `grimoirelab-discord/` and
+[archived](https://github.com/The-UOR-Foundation-Archive/grimoirelab-discord).
+The current maintainer directory is the root
+[MAINTAINERS.md](../MAINTAINERS.md); what follows describes the former
+repository on the snapshot date.
+
 ## Accountability
 
 The UOR Foundation Organization Owners retain final governance authority.
@@ -12,11 +19,11 @@ Individual organization Owner memberships are **NOT_VERIFIED**.
 
 ## GitHub administrators
 
-These accounts each have verified `admin` access on this repository:
+These accounts each had verified `admin` access on the former repository:
 
 - [@afflom](https://github.com/afflom)
 - [@Knapp-Kevin](https://github.com/Knapp-Kevin)
-- [@humuhumu33](https://github.com/humuhumu33)
+- [@trinityinvestor](https://github.com/trinityinvestor)
 - [@Casey-allard](https://github.com/Casey-allard)
 - [@usrbinkat](https://github.com/usrbinkat)
 
@@ -25,6 +32,8 @@ Repository admin grants are not maintainer appointments.
 ## Declared codeowners
 
 No `.github/CODEOWNERS` file was found on the observed default branch.
+The root [CODEOWNERS](../.github/CODEOWNERS), `* @afflom`, now covers this
+directory.
 
 Other supported CODEOWNERS paths and host enforcement remain unverified.
 

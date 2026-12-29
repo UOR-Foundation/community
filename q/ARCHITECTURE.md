@@ -21,14 +21,14 @@ Q is the UOR Foundation's AI agent on Discord, built like LangBot with one diffe
 - `app/`, `model/`, `features/`: the kernel. LexLean modules, the claim ledger, the scenarios. Built by `prism-code` into `app/.prism/build/q.holo`.
 - `host/`: everything with an effect. TypeScript on Node 22, no build step. It holds no policy.
 - `docs/`: the design note, the input and output spec with JSON schemas, the LangBot map, the verification record.
-- `.github/workflows/`: `ci.yml` proves and tests every change; `holo.yml` builds, signs and publishes the holo.
+- `.github/workflows/`: in the former repository, `ci.yml` proved and tested every change, and `holo.yml` built, signed and published the holo. Neither runs from this directory.
 
 ## Startup path
 
 `host/src/main.ts`, in order:
 
 1. Load configuration from the environment (`config.ts`).
-2. Open the kernel: verify the holo's identities, replay the vectors bound to that holo, and verify that its exact bytes are a build this repository's `holo.yml` signed (`provenance.ts`).
+2. Open the kernel: verify the holo's identities, replay the vectors bound to that holo, and verify that its exact bytes are a build that `UOR-Foundation/q`'s `holo.yml` signed (`provenance.ts`).
 3. Open the store and the search index.
 4. Open the community root: fetch its holo, verify its signed provenance, pin the newest commit, replay its vectors, admit each decision app whose examples it answers, read its channel labels, and check Q's read policy against it on all 96 requests (`community.ts`).
 5. Connect the configured MCP servers (`tools.ts`).

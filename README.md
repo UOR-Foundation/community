@@ -27,7 +27,7 @@ in the SDK that `prismpm.lock` pins. The [conformance register](CONFORMANCE.md) 
 
 | Part | What it is | Where |
 | --- | --- | --- |
-| Decision apps | 35 prompt definitions in the current [application set](apps/set.json): the TOC lifecycle, the repository files, protection, standards and naming norms, the Code of Conduct ladder, PROV-O contribution attribution, the Discord read policy, CHAOSS observation admission, and one ISO/IEC 15939 indicator per CHAOSS metrics model. A router answers `<app> <fields>` | `apps/*.prompt.json`, `app/src/Uor*.lex.tex`, `app/src/Chaoss*.lex.tex` |
+| Decision apps | 35 prompt definitions in the current [application set](apps/set.json), among them the TOC lifecycle, the repository files, protection, standards and naming norms, the Code of Conduct ladder, PROV-O contribution attribution, the Discord read policy, CHAOSS observation admission, and one ISO/IEC 15939 indicator per CHAOSS metrics model. A router answers `<app> <fields>` | `apps/*.prompt.json`, `app/src/Uor*.lex.tex`, `app/src/Chaoss*.lex.tex` |
 | Community facet | `Foundation.Community.V1`: CHAOSS metrics, metrics models, working groups, the release they come from and open claims, with the validity check of the register | `app/src/Foundation/Community/V1/Model.lex.tex` |
 | CHAOSS register | Every released CHAOSS metric (98) and metrics model (19), each read from its working group's repository at a pinned commit and addressed by its sha256 | `chaoss/register.json`, `app/src/Chaoss.lex.tex` |
 | Facets | Architecture (ISO/IEC/IEEE 42010), design (OPM, UML), features and journeys, security (STRIDE), quality (ISO/IEC 25010) and compliance | `app/src/*.lex.tex` |

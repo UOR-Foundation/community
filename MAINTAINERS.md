@@ -23,7 +23,7 @@ These five GitHub users each have `admin` access to this repository:
 
 - [@afflom](https://github.com/afflom)
 - [@Knapp-Kevin](https://github.com/Knapp-Kevin)
-- [@humuhumu33](https://github.com/humuhumu33)
+- [@trinityinvestor](https://github.com/trinityinvestor)
 - [@Casey-allard](https://github.com/Casey-allard)
 - [@usrbinkat](https://github.com/usrbinkat)
 
