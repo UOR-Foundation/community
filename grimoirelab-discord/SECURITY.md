@@ -2,7 +2,7 @@
 
 ## Reporting vulnerabilities
 
-Follow the [Foundation security policy](https://github.com/UOR-Foundation/.github/blob/main/SECURITY.md) and its private contact. Never post sensitive details, credentials or Discord data publicly. Local private advisory availability is NOT_ESTABLISHED; upstream reports follow the relevant upstream project's verified process.
+Follow the [Foundation security policy](https://github.com/UOR-Foundation/.github/blob/main/SECURITY.md) and its private contact. Never post sensitive details, credentials or Discord data publicly. Private vulnerability reporting is enabled on `UOR-Foundation/community`, which holds this directory: use [Report a vulnerability](https://github.com/UOR-Foundation/community/security/advisories/new). Upstream reports follow the relevant upstream project's verified process.
 
 ## Response
 

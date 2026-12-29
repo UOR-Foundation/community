@@ -9,9 +9,10 @@
 <p align="center"><strong>Answers for the UOR Foundation community, with decisions that can be checked.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/UOR-Foundation/q/actions/workflows/ci.yml"><img alt="Q CI workflow status" src="https://github.com/UOR-Foundation/q/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT or Apache 2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue"></a>
 </p>
+
+> This directory is the former `UOR-Foundation/q` repository, imported into `UOR-Foundation/community` at `93564861ce4583aa5b45420accd516d425e87df5`. "This repository" below means this directory. The workflow files under [`.github/`](.github/workflows/) do not run from a subdirectory, so no workflow here tests Q, or signs and publishes its holo. The archived source, with its issues and pull requests, is <https://github.com/The-UOR-Foundation-Archive/q>; see [`../migration-history/`](../migration-history/README.md) to restore its history.
 
 Q is the UOR Foundation's AI assistant for Discord. Community members need answers they can trace back to sources, rather than rules hidden inside an opaque bot. Q separates the rules for what it may do from the software that carries out those actions.
 
@@ -38,8 +39,8 @@ Q is the UOR Foundation's AI assistant for Discord. Community members need answe
 **Prerequisites:** Node.js 22.18 or newer and npm, a checkout of this repository, and access to its pinned Prism tooling. `npx` may fetch the pinned package if it is not cached. These commands validate the modeled kernel; they do **not** launch the Discord service or contact a Discord server.
 
 ```bash
-git clone https://github.com/UOR-Foundation/q.git
-cd q
+git clone https://github.com/UOR-Foundation/community.git
+cd community/q
 npx --yes prism-code@0.11.2 check --json
 npx --yes prism-code@0.11.2 build --json
 npx --yes prism-code@0.11.2 verify --json
@@ -51,7 +52,7 @@ To run the actual host, start at [host/README.md](host/README.md), including env
 
 ## Governance and contributing
 
-Q is a Foundation Tier 2 implementation. [GOVERNANCE.md](GOVERNANCE.md) records the accountable policy owner, appointed maintainer scopes and local amendment authority as `NOT_ESTABLISHED`. [SECURITY.md](SECURITY.md) routes vulnerability reports through the Foundation's published private channels; Q-specific intake and incident delegation remain unverified. Do not publish vulnerability details in public issues. [MAINTAINERS.md](MAINTAINERS.md) and the current [CODEOWNERS](.github/CODEOWNERS) distinguish code-review routing from delegated policy or maintainer authority.
+Q is a Foundation Tier 2 implementation. [GOVERNANCE.md](GOVERNANCE.md) records the accountable policy owner, appointed maintainer scopes and local amendment authority as `NOT_ESTABLISHED`. [SECURITY.md](SECURITY.md) routes vulnerability reports through the Foundation's published private channels; Q-specific incident delegation remains unverified. Do not publish vulnerability details in public issues. [MAINTAINERS.md](MAINTAINERS.md) and Q's own [CODEOWNERS](.github/CODEOWNERS) distinguish code-review routing from delegated policy or maintainer authority. GitHub reads only the root [CODEOWNERS](../.github/CODEOWNERS), so Q's file no longer routes reviews.
 
 For changes, follow [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) where relevant, and [CONTRIBUTING.md](CONTRIBUTING.md). The authoritative model, generated outputs, security and review boundaries must be preserved. The Foundation-wide [governance tracker](https://github.com/UOR-Foundation/.github/issues/19) distinguishes written policy from enforced GitHub settings.
 
@@ -75,8 +76,8 @@ Q's inputs and outputs are defined in [docs/context.md](docs/context.md): Q's ke
 | Kind | What |
 | --- | --- |
 | Proved | The `build` claims in [CONFORMANCE.md](CONFORMANCE.md), with named theorems about decision functions in `app/src/Policy.lex.tex` and the request length in `app/src/Contract.lex.tex`. The earlier README's 55-theorem count is historical; use the current check output. |
-| Tested | Acceptance vectors through the byte-level dispatcher and host tests, including MCP over the protocol and HTTP, the website's HTTP adapter, record schemas and provenance against Sigstore bundles. The earlier README reported 240 vectors and 102 host tests; obtain current totals from exact-head CI. |
-| Measured at every start | Q's own kernel is a build this repository's `holo.yml` signed (DA-20); the community holo's signed provenance; Q's read policy against the community's `uor-discord-read`, on all 96 requests (DA-13); every vector of both holos |
+| Tested | Acceptance vectors through the byte-level dispatcher and host tests, including MCP over the protocol and HTTP, the website's HTTP adapter, record schemas and provenance against Sigstore bundles. The earlier README reported 240 vectors and 102 host tests; obtain current totals by running the checks. |
+| Measured at every start | Q's own kernel is a build that `UOR-Foundation/q`'s `holo.yml` signed (DA-20); the community holo's signed provenance; Q's read policy against the community's `uor-discord-read`, on all 96 requests (DA-13); every vector of both holos |
 | Cited | The community Discord read policy, from `UOR-Foundation/community`. DA-01 reproduces it |
 | Open | The facts the host passes in, the similarity thresholds, the language model's reading of a question, and what [host/README.md](host/README.md) lists as not run |
 
@@ -92,7 +93,7 @@ npx prism-code@0.11.2 verify --json    # judge what was built
 
 The commands above pin `prism-code` version `0.11.2`; they do not assume that it is the current `@latest` release. The host uses its separately pinned runtime: it must read the holo produced by the build. To run the agent, see [host/README.md](host/README.md).
 
-On every push to `main`, `.github/workflows/holo.yml` builds the holo, signs its SLSA provenance and publishes it at `https://uor-foundation.github.io/q/app.holo`. The build is reproducible, so a deployment builds the same bytes itself, and the host refuses to start on a kernel no such signature names (DA-20). To run a model you changed and have not published, set `KERNEL_PROVENANCE=off`; the host then says so in its log.
+In the former repository, `.github/workflows/holo.yml` built the holo on every push to `main`, signed its SLSA provenance and published it at `https://uor-foundation.github.io/q/app.holo`. It does not run from this directory, so a kernel changed here has no such signature. The build is reproducible, so a deployment builds the same bytes itself, and the host refuses to start on a kernel no such signature names (DA-20). To run a model you changed and have not published, set `KERNEL_PROVENANCE=off`; the host then says so in its log.
 
 ## Request
 
@@ -168,8 +169,9 @@ Counts, ages and limits are one byte, 0 to 255, in units the host fixes.
 
 ## Known gaps
 
+- No workflow in `UOR-Foundation/community` tests this directory, or builds, signs and publishes the holo.
 - The holo is at assurance level P0: its provenance is signed by the publishing workflow, but it carries no signed proof statement.
-- Accountable policy ownership, delegated maintainer scopes and local amendment authority remain `NOT_ESTABLISHED`. CODEOWNERS now identifies review routing; the Foundation's security reporting route is documented, but Q-specific intake and incident delegation have not been verified.
+- Accountable policy ownership, delegated maintainer scopes and local amendment authority remain `NOT_ESTABLISHED`. The root CODEOWNERS identifies review routing; the Foundation's security reporting route is documented, but Q-specific incident delegation has not been verified.
 - The LexLean project and its entry module keep the template's names (`prism-template-contract`, `Contract`). Renaming them makes `lexlean.lock` stale, and `prism-code` 0.11.2 has no command to rewrite the lock.
 - A reply (decision 3) does not require the channel to be readable. The agent may answer a mention in a public channel it is not allowed to index.
 

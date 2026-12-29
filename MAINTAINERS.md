@@ -15,7 +15,8 @@ Individual GitHub organization Owner memberships are **NOT_VERIFIED**.
 The live `.github/CODEOWNERS` file declares
 [@afflom](https://github.com/afflom) for the default `*` pattern.
 
-This does not prove that GitHub enforces approving CODEOWNERS reviews.
+This does not prove that GitHub enforces approving CODEOWNERS reviews. The file was
+read again on 2026-12-29.
 
 ## Verified GitHub administrators
 
@@ -23,7 +24,7 @@ These five GitHub users each have `admin` access to this repository:
 
 - [@afflom](https://github.com/afflom)
 - [@Knapp-Kevin](https://github.com/Knapp-Kevin)
-- [@humuhumu33](https://github.com/humuhumu33)
+- [@trinityinvestor](https://github.com/trinityinvestor)
 - [@Casey-allard](https://github.com/Casey-allard)
 - [@usrbinkat](https://github.com/usrbinkat)
 

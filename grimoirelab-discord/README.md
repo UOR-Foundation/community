@@ -11,8 +11,11 @@
 
 [Why this exists](#why-this-exists) · [Scope and status](#scope-and-status) · [Verify](#verify-the-model) · [Artifacts](#model-and-evidence-artifacts) · [Upstream changes](#upstream-code-and-pull-requests) · [License](#license-and-attribution)
 
-[![Bootstrap acceptance](https://github.com/UOR-Foundation/grimoirelab-discord/actions/workflows/bootstrap.yml/badge.svg?branch=main)](https://github.com/UOR-Foundation/grimoirelab-discord/actions/workflows/bootstrap.yml)
-[![Generated artifact check](https://github.com/UOR-Foundation/grimoirelab-discord/actions/workflows/prism-build.yml/badge.svg?branch=main)](https://github.com/UOR-Foundation/grimoirelab-discord/actions/workflows/prism-build.yml)
+> This directory is the former `UOR-Foundation/grimoirelab-discord` repository, folded into
+> `UOR-Foundation/community` with its history at `85c81e7c9932291ba1b7a373da2007fbb3c2dae6`.
+> "This repository" below means this directory. The workflow files under
+> [`.github/`](.github/workflows/) do not run from a subdirectory. The archived source is
+> <https://github.com/The-UOR-Foundation-Archive/grimoirelab-discord>.
 
 **Start here:** Open [CONFORMANCE.md](CONFORMANCE.md#perceval_discord) and find `PD-01` and `PD-02`. They register rejection of foreign and stale paging responses. This is a document-first review of modeled behavior, not a new test execution or evidence of upstream acceptance.
 
@@ -43,7 +46,7 @@ prism/build.sh --check  # fail when generated outputs drift
 just vv                 # normative verification through the locked PrismPM SDK
 ```
 
-The [prism-build workflow](.github/workflows/prism-build.yml) checks generated files when its modeled inputs change. [Bootstrap acceptance](.github/workflows/bootstrap.yml) is a separate verification boundary; a badge or source file is not a substitute for its successful result on the relevant commit.
+In the former repository, the [prism-build workflow](.github/workflows/prism-build.yml) checked generated files when its modeled inputs changed, and [Bootstrap acceptance](.github/workflows/bootstrap.yml) was a separate verification boundary. Neither runs from this directory, so run the commands above by hand; a source file is not a substitute for their successful result on the relevant commit.
 
 ## Model and evidence artifacts
 
@@ -60,13 +63,13 @@ These are paths to reviewable artifacts, not claims that an external conformance
 
 ## Upstream code and pull requests
 
-The related upstream-oriented implementation and tests are recorded in [UOR-Foundation/community's GrimoireLab oracle tree](https://github.com/UOR-Foundation/community/tree/claude/project-thread-3qbcxu/oracles/grimoirelab):
+The related upstream-oriented implementation and tests are recorded in the [GrimoireLab oracle tree](../oracles/grimoirelab/):
 
-- `perceval-discord/`: backend, 28 tests including archive replay, and a changelog entry.
-- `chronicler-discord/`: eventizer, 27 tests, and documentation.
-- `upstream.patch`: the proposed Perceval README and help-text changes.
+- `perceval-discord/`: backend, 30 tests including archive replay, and a changelog entry.
+- `chronicler-discord/`: eventizer, 13 tests, and documentation.
+- `perceval-discord/upstream.patch`: the proposed Perceval README and help-text changes.
 
-The figures describe that recorded test inventory. **They do not establish a current upstream CI pass** without a matching test receipt.
+The figures count the test methods in that tree. **They do not establish a current upstream CI pass** without a matching test receipt.
 
 Draft submission texts are in `upstream/perceval-pr.md` and `upstream/chronicler-pr.md`. Review those bodies and the current upstream acceptance requirements before proposing them to maintainers.
 

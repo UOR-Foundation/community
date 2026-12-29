@@ -1,6 +1,10 @@
 # Template repository verification
 
-This repository instantiates the universal verification policy in
+This record came with the UOR template and describes the template's own `app/`,
+not Q's: Q's register holds `DA` IDs, and Q's evidence is in
+[docs/verification.md](docs/verification.md).
+
+The template instantiates the universal verification policy in
 `VERIFICATION.md` for the template itself, which is a Prism application: the
 template contract checker in `app/`. One command is its whole gate:
 
