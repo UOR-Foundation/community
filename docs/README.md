@@ -17,3 +17,14 @@ Source ownership identifies the authoritative input, not a new maintainer appoin
 | Common governance | [GOVERNANCE.md](../GOVERNANCE.md), [AGENTS.md](../AGENTS.md), [SECURITY.md](../SECURITY.md), [VERIFICATION.md](../VERIFICATION.md) | Actual PR evidence, applicable required checks, migration qualification |
 
 Update affected entries when source boundaries change. Never hand-edit model-generated evidence or replace an accepted source with its projection. This initial register is bounded; completeness, effective enforcement and accountable appointments require separate evidence.
+
+## Repository implementation boundaries
+
+- [Repository architecture and source boundaries](architecture/repository-boundaries.md).
+
+## Embedded architecture registers
+
+These are existing component entrypoints and retain their own local verification scope. They do not inherit root qualification.
+
+- [grimoirelab-discord/ARCHITECTURE_INDEX.md](../grimoirelab-discord/ARCHITECTURE_INDEX.md)
+- [q/ARCHITECTURE_INDEX.md](../q/ARCHITECTURE_INDEX.md)
