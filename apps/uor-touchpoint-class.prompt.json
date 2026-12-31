@@ -1,0 +1,335 @@
+{
+  "schema": "prism/prompt/1",
+  "pattern": "decisionTable",
+  "goal": "Decide who may see one row of the UOR Foundation's touchpoint register.",
+  "repository": "UOR-Foundation/community",
+  "app": {
+    "name": "uor-touchpoint-class",
+    "title": "Coordination point class",
+    "purpose": "Class a coordination point as public, members, core or withheld from what kind of point it is, who can read the place itself and whether its link to the Foundation is confirmed.",
+    "fields": [
+      {
+        "name": "kind",
+        "kind": "choice",
+        "values": [
+          "owned",
+          "internal",
+          "forum",
+          "partner",
+          "funder",
+          "person"
+        ],
+        "means": "what the point is: a place the Foundation owns, an internal working place, an outside standards body or community, a partner, a funder, or one person"
+      },
+      {
+        "name": "reach",
+        "kind": "choice",
+        "values": [
+          "world",
+          "members",
+          "invited",
+          "direct"
+        ],
+        "means": "who can read the place itself: anyone, the members of a server or workspace, only the people invited, or two parties in a direct exchange"
+      },
+      {
+        "name": "basis",
+        "kind": "choice",
+        "values": [
+          "confirmed",
+          "guessed"
+        ],
+        "means": "whether a source confirms the point's link to the Foundation"
+      }
+    ],
+    "outcomes": [
+      "public",
+      "members",
+      "core",
+      "withheld"
+    ],
+    "meanings": {
+      "public": "anyone may see the row, without its people column",
+      "members": "signed-in community members may see the row",
+      "core": "only the core team may see the row",
+      "withheld": "the row stays with the person who holds the relationship"
+    },
+    "rules": [
+      {
+        "when": [
+          {
+            "field": "kind",
+            "op": "is",
+            "value": "person"
+          }
+        ],
+        "then": "withheld",
+        "why": "CODE_OF_CONDUCT.md handles reports with confidentiality; a private correspondent has not agreed to be listed"
+      },
+      {
+        "when": [
+          {
+            "field": "reach",
+            "op": "is",
+            "value": "direct"
+          }
+        ],
+        "then": "withheld",
+        "why": "uor-discord-read: direct messages are never read"
+      },
+      {
+        "when": [
+          {
+            "field": "kind",
+            "op": "is",
+            "value": "funder"
+          }
+        ],
+        "then": "core",
+        "why": "GOVERNANCE.md 4.1: the Organization Owner makes final governance decisions; funder status is the Owner's to disclose"
+      },
+      {
+        "when": [
+          {
+            "field": "basis",
+            "op": "is",
+            "value": "guessed"
+          }
+        ],
+        "then": "core",
+        "why": "AGENTS.md R2: an open claim is not restated as fact; a guess is shown only to those who can settle it"
+      },
+      {
+        "when": [
+          {
+            "field": "kind",
+            "op": "is",
+            "value": "internal"
+          }
+        ],
+        "then": "core",
+        "why": "an internal working place is not announced outside the people who run it"
+      },
+      {
+        "when": [
+          {
+            "field": "reach",
+            "op": "is",
+            "value": "invited"
+          }
+        ],
+        "then": "core",
+        "why": "a place only invited people can read is not made public by being listed"
+      },
+      {
+        "when": [
+          {
+            "field": "reach",
+            "op": "is",
+            "value": "members"
+          }
+        ],
+        "then": "members",
+        "why": "uor-discord-read: a channel @everyone cannot view is not public"
+      }
+    ],
+    "otherwise": "public",
+    "otherwiseWhy": "a confirmed place of the Foundation, a forum or a partner that anyone can read",
+    "properties": [
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "kind",
+            "op": "is",
+            "value": "person"
+          }
+        ],
+        "then": "public",
+        "why": "a private person is never listed publicly"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "reach",
+            "op": "is",
+            "value": "direct"
+          }
+        ],
+        "then": "public",
+        "why": "a direct exchange is never listed publicly"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "kind",
+            "op": "is",
+            "value": "funder"
+          }
+        ],
+        "then": "public",
+        "why": "funder status is never public"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "basis",
+            "op": "is",
+            "value": "guessed"
+          }
+        ],
+        "then": "public",
+        "why": "a guess is never published as fact"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "kind",
+            "op": "is",
+            "value": "internal"
+          }
+        ],
+        "then": "public",
+        "why": "an internal place is never public"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "reach",
+            "op": "is not",
+            "value": "world"
+          }
+        ],
+        "then": "public",
+        "why": "only a place anyone can read is public"
+      },
+      {
+        "kind": "never",
+        "when": [
+          {
+            "field": "kind",
+            "op": "is",
+            "value": "funder"
+          }
+        ],
+        "then": "members",
+        "why": "funder status never reaches the members' view"
+      },
+      {
+        "kind": "always",
+        "when": [
+          {
+            "field": "kind",
+            "op": "is",
+            "value": "person"
+          }
+        ],
+        "then": "withheld",
+        "why": "a person's row stays with its holder"
+      }
+    ],
+    "examples": [
+      {
+        "request": "owned world confirmed",
+        "response": "public"
+      },
+      {
+        "request": "forum world confirmed",
+        "response": "public"
+      },
+      {
+        "request": "partner world confirmed",
+        "response": "public"
+      },
+      {
+        "request": "owned members confirmed",
+        "response": "members"
+      },
+      {
+        "request": "forum members confirmed",
+        "response": "members"
+      },
+      {
+        "request": "internal invited confirmed",
+        "response": "core"
+      },
+      {
+        "request": "owned invited confirmed",
+        "response": "core"
+      },
+      {
+        "request": "funder direct confirmed",
+        "response": "withheld"
+      },
+      {
+        "request": "funder world confirmed",
+        "response": "core"
+      },
+      {
+        "request": "partner world guessed",
+        "response": "core"
+      },
+      {
+        "request": "person world confirmed",
+        "response": "withheld"
+      },
+      {
+        "request": "partner direct confirmed",
+        "response": "withheld"
+      }
+    ]
+  },
+  "stakeholders": [
+    {
+      "name": "Organization Owner",
+      "text": "Needs funder status and internal places kept to the core team.",
+      "concerns": [
+        "Proved guarantees"
+      ]
+    },
+    {
+      "name": "Community participant",
+      "text": "Talks with the Foundation and needs to know a private exchange is never listed.",
+      "concerns": [
+        "Proved guarantees"
+      ]
+    }
+  ],
+  "threats": [
+    {
+      "name": "Private row published",
+      "text": "A person, a funder or an internal place appears in the public register.",
+      "stride": "informationDisclosure",
+      "asset": "answer",
+      "likelihood": "medium",
+      "impact": "critical",
+      "control": {
+        "name": "Public only when open and confirmed",
+        "text": "Only a confirmed, world-readable place that is not a person, a funder or internal is public.",
+        "evidence": [
+          {
+            "kind": "proof",
+            "reference": "INV-001"
+          },
+          {
+            "kind": "proof",
+            "reference": "INV-003"
+          },
+          {
+            "kind": "proof",
+            "reference": "INV-005"
+          },
+          {
+            "kind": "proof",
+            "reference": "INV-006"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1156,6 +1156,72 @@ suite = "uor_observation_admission"
 statement = "The app always answers deny when metric is released and collection is deny"
 
 [[id]]
+id = "UPR-01"
+level = "build"
+suite = "uor_place_role"
+statement = "The app always answers home when named is yes"
+
+[[id]]
+id = "UPR-02"
+level = "build"
+suite = "uor_place_role"
+statement = "The app never answers home when named is no"
+
+[[id]]
+id = "UPR-03"
+level = "build"
+suite = "uor_place_role"
+statement = "The app never answers retire when activity is unknown"
+
+[[id]]
+id = "UPR-04"
+level = "build"
+suite = "uor_place_role"
+statement = "The app never answers retire when activity is active"
+
+[[id]]
+id = "UPR-05"
+level = "build"
+suite = "uor_place_role"
+statement = "The app never answers mirror when feed is not automatic"
+
+[[id]]
+id = "UPP-01"
+level = "build"
+suite = "uor_plan_phase"
+statement = "The app always answers one when adopted is no"
+
+[[id]]
+id = "UPP-02"
+level = "build"
+suite = "uor_plan_phase"
+statement = "The app never answers three when published is no"
+
+[[id]]
+id = "UPP-03"
+level = "build"
+suite = "uor_plan_phase"
+statement = "The app never answers done when published is no"
+
+[[id]]
+id = "UPP-04"
+level = "build"
+suite = "uor_plan_phase"
+statement = "The app never answers done when home is no"
+
+[[id]]
+id = "UPP-05"
+level = "build"
+suite = "uor_plan_phase"
+statement = "The app never answers done when holders is no"
+
+[[id]]
+id = "UPP-06"
+level = "build"
+suite = "uor_plan_phase"
+statement = "The app never answers done when adopted is no"
+
+[[id]]
 id = "URL-01"
 level = "build"
 suite = "uor_remediation_lifecycle"
@@ -1448,6 +1514,132 @@ id = "UTL-08"
 level = "build"
 suite = "uor_toc_lifecycle"
 statement = "The app always answers archived when stage is archived"
+
+[[id]]
+id = "UTH-01"
+level = "build"
+suite = "uor_topic_home"
+statement = "The app always answers dotgithub when topic is governance"
+
+[[id]]
+id = "UTH-02"
+level = "build"
+suite = "uor_topic_home"
+statement = "The app always answers register when topic is funding"
+
+[[id]]
+id = "UTH-03"
+level = "build"
+suite = "uor_topic_home"
+statement = "The app never answers discord when topic is funding"
+
+[[id]]
+id = "UTH-04"
+level = "build"
+suite = "uor_topic_home"
+statement = "The app never answers discord when topic is governance"
+
+[[id]]
+id = "UTH-05"
+level = "build"
+suite = "uor_topic_home"
+statement = "The app always answers discord when topic is community"
+
+[[id]]
+id = "UTC-01"
+level = "build"
+suite = "uor_touchpoint_class"
+statement = "The app never answers public when kind is person"
+
+[[id]]
+id = "UTC-02"
+level = "build"
+suite = "uor_touchpoint_class"
+statement = "The app never answers public when reach is direct"
+
+[[id]]
+id = "UTC-03"
+level = "build"
+suite = "uor_touchpoint_class"
+statement = "The app never answers public when kind is funder"
+
+[[id]]
+id = "UTC-04"
+level = "build"
+suite = "uor_touchpoint_class"
+statement = "The app never answers public when basis is guessed"
+
+[[id]]
+id = "UTC-05"
+level = "build"
+suite = "uor_touchpoint_class"
+statement = "The app never answers public when kind is internal"
+
+[[id]]
+id = "UTC-06"
+level = "build"
+suite = "uor_touchpoint_class"
+statement = "The app never answers public when reach is not world"
+
+[[id]]
+id = "UTC-07"
+level = "build"
+suite = "uor_touchpoint_class"
+statement = "The app never answers members when kind is funder"
+
+[[id]]
+id = "UTC-08"
+level = "build"
+suite = "uor_touchpoint_class"
+statement = "The app always answers withheld when kind is person"
+
+[[id]]
+id = "UTR-01"
+level = "build"
+suite = "uor_touchpoint_release"
+statement = "The app never answers release when class is not public and audience is public"
+
+[[id]]
+id = "UTR-02"
+level = "build"
+suite = "uor_touchpoint_release"
+statement = "The app never answers release when class is withheld and audience is not holder"
+
+[[id]]
+id = "UTR-03"
+level = "build"
+suite = "uor_touchpoint_release"
+statement = "The app never answers release when class is core and audience is members"
+
+[[id]]
+id = "UTR-04"
+level = "build"
+suite = "uor_touchpoint_release"
+statement = "The app never answers release when act is post and approval is not named"
+
+[[id]]
+id = "UTR-05"
+level = "build"
+suite = "uor_touchpoint_release"
+statement = "The app never answers release when grant is not covers"
+
+[[id]]
+id = "UTR-06"
+level = "build"
+suite = "uor_touchpoint_release"
+statement = "The app never answers release when trace is none"
+
+[[id]]
+id = "UTR-07"
+level = "build"
+suite = "uor_touchpoint_release"
+statement = "The app never answers release when facts is changed"
+
+[[id]]
+id = "UTR-08"
+level = "build"
+suite = "uor_touchpoint_release"
+statement = "The app always answers refuse when facts is changed"
 
 [[id]]
 id = "UCD-01"

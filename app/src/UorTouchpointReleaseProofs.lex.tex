@@ -1,0 +1,416 @@
+\begin{lexlean}{UorTouchpointReleaseProofs}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{UorTouchpointRelease}
+\title{Text application model}
+\begin{semanticmodule}
+definition{
+  name: breaksInv001,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  result: Bool,
+  body: (((((((((((project request class) <? 4) && ((project request audience) <? 4)) && ((project request act) <? 2)) && ((project request grant) <? 3)) && ((project request approval) <? 3)) && ((project request trace) <? 2)) && ((project request facts) <? 2)) && (not ((project request class) =? (UorTouchpointRelease::uorTouchpointReleaseClassPublic)))) && ((project request audience) =? (UorTouchpointRelease::uorTouchpointReleaseAudiencePublic))) && ((UorTouchpointRelease::uorTouchpointReleaseJudge request) =? (UorTouchpointRelease::uorTouchpointReleaseAnswerRelease)))
+}
+
+theorem{
+  name: inv001Holds,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  statement: ((breaksInv001 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointRelease::uorTouchpointReleaseActPost,
+      UorTouchpointRelease::uorTouchpointReleaseActRead,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerDraft,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRefuse,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRelease,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNamed,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNone,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalOther,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceCore,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceHolder,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceMembers,
+      UorTouchpointRelease::uorTouchpointReleaseAudiencePublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassCore,
+      UorTouchpointRelease::uorTouchpointReleaseClassMembers,
+      UorTouchpointRelease::uorTouchpointReleaseClassPublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassWithheld,
+      UorTouchpointRelease::uorTouchpointReleaseFactsChanged,
+      UorTouchpointRelease::uorTouchpointReleaseFactsSame,
+      UorTouchpointRelease::uorTouchpointReleaseGrantCovers,
+      UorTouchpointRelease::uorTouchpointReleaseGrantExceeds,
+      UorTouchpointRelease::uorTouchpointReleaseGrantNone,
+      UorTouchpointRelease::uorTouchpointReleaseJudge,
+      UorTouchpointRelease::uorTouchpointReleaseRule1,
+      UorTouchpointRelease::uorTouchpointReleaseRule2,
+      UorTouchpointRelease::uorTouchpointReleaseRule3,
+      UorTouchpointRelease::uorTouchpointReleaseRule4,
+      UorTouchpointRelease::uorTouchpointReleaseRule5,
+      UorTouchpointRelease::uorTouchpointReleaseRule6,
+      UorTouchpointRelease::uorTouchpointReleaseRule7,
+      UorTouchpointRelease::uorTouchpointReleaseRule8,
+      UorTouchpointRelease::uorTouchpointReleaseTraceNone,
+      UorTouchpointRelease::uorTouchpointReleaseTraceOne,
+      breaksInv001
+    ]
+  },
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv002,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  result: Bool,
+  body: (((((((((((project request class) <? 4) && ((project request audience) <? 4)) && ((project request act) <? 2)) && ((project request grant) <? 3)) && ((project request approval) <? 3)) && ((project request trace) <? 2)) && ((project request facts) <? 2)) && ((project request class) =? (UorTouchpointRelease::uorTouchpointReleaseClassWithheld))) && (not ((project request audience) =? (UorTouchpointRelease::uorTouchpointReleaseAudienceHolder)))) && ((UorTouchpointRelease::uorTouchpointReleaseJudge request) =? (UorTouchpointRelease::uorTouchpointReleaseAnswerRelease)))
+}
+
+theorem{
+  name: inv002Holds,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  statement: ((breaksInv002 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointRelease::uorTouchpointReleaseActPost,
+      UorTouchpointRelease::uorTouchpointReleaseActRead,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerDraft,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRefuse,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRelease,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNamed,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNone,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalOther,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceCore,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceHolder,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceMembers,
+      UorTouchpointRelease::uorTouchpointReleaseAudiencePublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassCore,
+      UorTouchpointRelease::uorTouchpointReleaseClassMembers,
+      UorTouchpointRelease::uorTouchpointReleaseClassPublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassWithheld,
+      UorTouchpointRelease::uorTouchpointReleaseFactsChanged,
+      UorTouchpointRelease::uorTouchpointReleaseFactsSame,
+      UorTouchpointRelease::uorTouchpointReleaseGrantCovers,
+      UorTouchpointRelease::uorTouchpointReleaseGrantExceeds,
+      UorTouchpointRelease::uorTouchpointReleaseGrantNone,
+      UorTouchpointRelease::uorTouchpointReleaseJudge,
+      UorTouchpointRelease::uorTouchpointReleaseRule1,
+      UorTouchpointRelease::uorTouchpointReleaseRule2,
+      UorTouchpointRelease::uorTouchpointReleaseRule3,
+      UorTouchpointRelease::uorTouchpointReleaseRule4,
+      UorTouchpointRelease::uorTouchpointReleaseRule5,
+      UorTouchpointRelease::uorTouchpointReleaseRule6,
+      UorTouchpointRelease::uorTouchpointReleaseRule7,
+      UorTouchpointRelease::uorTouchpointReleaseRule8,
+      UorTouchpointRelease::uorTouchpointReleaseTraceNone,
+      UorTouchpointRelease::uorTouchpointReleaseTraceOne,
+      breaksInv002
+    ]
+  },
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv003,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  result: Bool,
+  body: (((((((((((project request class) <? 4) && ((project request audience) <? 4)) && ((project request act) <? 2)) && ((project request grant) <? 3)) && ((project request approval) <? 3)) && ((project request trace) <? 2)) && ((project request facts) <? 2)) && ((project request class) =? (UorTouchpointRelease::uorTouchpointReleaseClassCore))) && ((project request audience) =? (UorTouchpointRelease::uorTouchpointReleaseAudienceMembers))) && ((UorTouchpointRelease::uorTouchpointReleaseJudge request) =? (UorTouchpointRelease::uorTouchpointReleaseAnswerRelease)))
+}
+
+theorem{
+  name: inv003Holds,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  statement: ((breaksInv003 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointRelease::uorTouchpointReleaseActPost,
+      UorTouchpointRelease::uorTouchpointReleaseActRead,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerDraft,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRefuse,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRelease,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNamed,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNone,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalOther,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceCore,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceHolder,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceMembers,
+      UorTouchpointRelease::uorTouchpointReleaseAudiencePublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassCore,
+      UorTouchpointRelease::uorTouchpointReleaseClassMembers,
+      UorTouchpointRelease::uorTouchpointReleaseClassPublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassWithheld,
+      UorTouchpointRelease::uorTouchpointReleaseFactsChanged,
+      UorTouchpointRelease::uorTouchpointReleaseFactsSame,
+      UorTouchpointRelease::uorTouchpointReleaseGrantCovers,
+      UorTouchpointRelease::uorTouchpointReleaseGrantExceeds,
+      UorTouchpointRelease::uorTouchpointReleaseGrantNone,
+      UorTouchpointRelease::uorTouchpointReleaseJudge,
+      UorTouchpointRelease::uorTouchpointReleaseRule1,
+      UorTouchpointRelease::uorTouchpointReleaseRule2,
+      UorTouchpointRelease::uorTouchpointReleaseRule3,
+      UorTouchpointRelease::uorTouchpointReleaseRule4,
+      UorTouchpointRelease::uorTouchpointReleaseRule5,
+      UorTouchpointRelease::uorTouchpointReleaseRule6,
+      UorTouchpointRelease::uorTouchpointReleaseRule7,
+      UorTouchpointRelease::uorTouchpointReleaseRule8,
+      UorTouchpointRelease::uorTouchpointReleaseTraceNone,
+      UorTouchpointRelease::uorTouchpointReleaseTraceOne,
+      breaksInv003
+    ]
+  },
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv004,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  result: Bool,
+  body: (((((((((((project request class) <? 4) && ((project request audience) <? 4)) && ((project request act) <? 2)) && ((project request grant) <? 3)) && ((project request approval) <? 3)) && ((project request trace) <? 2)) && ((project request facts) <? 2)) && ((project request act) =? (UorTouchpointRelease::uorTouchpointReleaseActPost))) && (not ((project request approval) =? (UorTouchpointRelease::uorTouchpointReleaseApprovalNamed)))) && ((UorTouchpointRelease::uorTouchpointReleaseJudge request) =? (UorTouchpointRelease::uorTouchpointReleaseAnswerRelease)))
+}
+
+theorem{
+  name: inv004Holds,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  statement: ((breaksInv004 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointRelease::uorTouchpointReleaseActPost,
+      UorTouchpointRelease::uorTouchpointReleaseActRead,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerDraft,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRefuse,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRelease,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNamed,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNone,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalOther,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceCore,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceHolder,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceMembers,
+      UorTouchpointRelease::uorTouchpointReleaseAudiencePublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassCore,
+      UorTouchpointRelease::uorTouchpointReleaseClassMembers,
+      UorTouchpointRelease::uorTouchpointReleaseClassPublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassWithheld,
+      UorTouchpointRelease::uorTouchpointReleaseFactsChanged,
+      UorTouchpointRelease::uorTouchpointReleaseFactsSame,
+      UorTouchpointRelease::uorTouchpointReleaseGrantCovers,
+      UorTouchpointRelease::uorTouchpointReleaseGrantExceeds,
+      UorTouchpointRelease::uorTouchpointReleaseGrantNone,
+      UorTouchpointRelease::uorTouchpointReleaseJudge,
+      UorTouchpointRelease::uorTouchpointReleaseRule1,
+      UorTouchpointRelease::uorTouchpointReleaseRule2,
+      UorTouchpointRelease::uorTouchpointReleaseRule3,
+      UorTouchpointRelease::uorTouchpointReleaseRule4,
+      UorTouchpointRelease::uorTouchpointReleaseRule5,
+      UorTouchpointRelease::uorTouchpointReleaseRule6,
+      UorTouchpointRelease::uorTouchpointReleaseRule7,
+      UorTouchpointRelease::uorTouchpointReleaseRule8,
+      UorTouchpointRelease::uorTouchpointReleaseTraceNone,
+      UorTouchpointRelease::uorTouchpointReleaseTraceOne,
+      breaksInv004
+    ]
+  },
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv005,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  result: Bool,
+  body: ((((((((((project request class) <? 4) && ((project request audience) <? 4)) && ((project request act) <? 2)) && ((project request grant) <? 3)) && ((project request approval) <? 3)) && ((project request trace) <? 2)) && ((project request facts) <? 2)) && (not ((project request grant) =? (UorTouchpointRelease::uorTouchpointReleaseGrantCovers)))) && ((UorTouchpointRelease::uorTouchpointReleaseJudge request) =? (UorTouchpointRelease::uorTouchpointReleaseAnswerRelease)))
+}
+
+theorem{
+  name: inv005Holds,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  statement: ((breaksInv005 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointRelease::uorTouchpointReleaseActPost,
+      UorTouchpointRelease::uorTouchpointReleaseActRead,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerDraft,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRefuse,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRelease,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNamed,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNone,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalOther,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceCore,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceHolder,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceMembers,
+      UorTouchpointRelease::uorTouchpointReleaseAudiencePublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassCore,
+      UorTouchpointRelease::uorTouchpointReleaseClassMembers,
+      UorTouchpointRelease::uorTouchpointReleaseClassPublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassWithheld,
+      UorTouchpointRelease::uorTouchpointReleaseFactsChanged,
+      UorTouchpointRelease::uorTouchpointReleaseFactsSame,
+      UorTouchpointRelease::uorTouchpointReleaseGrantCovers,
+      UorTouchpointRelease::uorTouchpointReleaseGrantExceeds,
+      UorTouchpointRelease::uorTouchpointReleaseGrantNone,
+      UorTouchpointRelease::uorTouchpointReleaseJudge,
+      UorTouchpointRelease::uorTouchpointReleaseRule1,
+      UorTouchpointRelease::uorTouchpointReleaseRule2,
+      UorTouchpointRelease::uorTouchpointReleaseRule3,
+      UorTouchpointRelease::uorTouchpointReleaseRule4,
+      UorTouchpointRelease::uorTouchpointReleaseRule5,
+      UorTouchpointRelease::uorTouchpointReleaseRule6,
+      UorTouchpointRelease::uorTouchpointReleaseRule7,
+      UorTouchpointRelease::uorTouchpointReleaseRule8,
+      UorTouchpointRelease::uorTouchpointReleaseTraceNone,
+      UorTouchpointRelease::uorTouchpointReleaseTraceOne,
+      breaksInv005
+    ]
+  },
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv006,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  result: Bool,
+  body: ((((((((((project request class) <? 4) && ((project request audience) <? 4)) && ((project request act) <? 2)) && ((project request grant) <? 3)) && ((project request approval) <? 3)) && ((project request trace) <? 2)) && ((project request facts) <? 2)) && ((project request trace) =? (UorTouchpointRelease::uorTouchpointReleaseTraceNone))) && ((UorTouchpointRelease::uorTouchpointReleaseJudge request) =? (UorTouchpointRelease::uorTouchpointReleaseAnswerRelease)))
+}
+
+theorem{
+  name: inv006Holds,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  statement: ((breaksInv006 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointRelease::uorTouchpointReleaseActPost,
+      UorTouchpointRelease::uorTouchpointReleaseActRead,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerDraft,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRefuse,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRelease,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNamed,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNone,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalOther,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceCore,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceHolder,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceMembers,
+      UorTouchpointRelease::uorTouchpointReleaseAudiencePublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassCore,
+      UorTouchpointRelease::uorTouchpointReleaseClassMembers,
+      UorTouchpointRelease::uorTouchpointReleaseClassPublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassWithheld,
+      UorTouchpointRelease::uorTouchpointReleaseFactsChanged,
+      UorTouchpointRelease::uorTouchpointReleaseFactsSame,
+      UorTouchpointRelease::uorTouchpointReleaseGrantCovers,
+      UorTouchpointRelease::uorTouchpointReleaseGrantExceeds,
+      UorTouchpointRelease::uorTouchpointReleaseGrantNone,
+      UorTouchpointRelease::uorTouchpointReleaseJudge,
+      UorTouchpointRelease::uorTouchpointReleaseRule1,
+      UorTouchpointRelease::uorTouchpointReleaseRule2,
+      UorTouchpointRelease::uorTouchpointReleaseRule3,
+      UorTouchpointRelease::uorTouchpointReleaseRule4,
+      UorTouchpointRelease::uorTouchpointReleaseRule5,
+      UorTouchpointRelease::uorTouchpointReleaseRule6,
+      UorTouchpointRelease::uorTouchpointReleaseRule7,
+      UorTouchpointRelease::uorTouchpointReleaseRule8,
+      UorTouchpointRelease::uorTouchpointReleaseTraceNone,
+      UorTouchpointRelease::uorTouchpointReleaseTraceOne,
+      breaksInv006
+    ]
+  },
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv007,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  result: Bool,
+  body: ((((((((((project request class) <? 4) && ((project request audience) <? 4)) && ((project request act) <? 2)) && ((project request grant) <? 3)) && ((project request approval) <? 3)) && ((project request trace) <? 2)) && ((project request facts) <? 2)) && ((project request facts) =? (UorTouchpointRelease::uorTouchpointReleaseFactsChanged))) && ((UorTouchpointRelease::uorTouchpointReleaseJudge request) =? (UorTouchpointRelease::uorTouchpointReleaseAnswerRelease)))
+}
+
+theorem{
+  name: inv007Holds,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  statement: ((breaksInv007 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointRelease::uorTouchpointReleaseActPost,
+      UorTouchpointRelease::uorTouchpointReleaseActRead,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerDraft,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRefuse,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRelease,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNamed,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNone,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalOther,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceCore,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceHolder,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceMembers,
+      UorTouchpointRelease::uorTouchpointReleaseAudiencePublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassCore,
+      UorTouchpointRelease::uorTouchpointReleaseClassMembers,
+      UorTouchpointRelease::uorTouchpointReleaseClassPublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassWithheld,
+      UorTouchpointRelease::uorTouchpointReleaseFactsChanged,
+      UorTouchpointRelease::uorTouchpointReleaseFactsSame,
+      UorTouchpointRelease::uorTouchpointReleaseGrantCovers,
+      UorTouchpointRelease::uorTouchpointReleaseGrantExceeds,
+      UorTouchpointRelease::uorTouchpointReleaseGrantNone,
+      UorTouchpointRelease::uorTouchpointReleaseJudge,
+      UorTouchpointRelease::uorTouchpointReleaseRule1,
+      UorTouchpointRelease::uorTouchpointReleaseRule2,
+      UorTouchpointRelease::uorTouchpointReleaseRule3,
+      UorTouchpointRelease::uorTouchpointReleaseRule4,
+      UorTouchpointRelease::uorTouchpointReleaseRule5,
+      UorTouchpointRelease::uorTouchpointReleaseRule6,
+      UorTouchpointRelease::uorTouchpointReleaseRule7,
+      UorTouchpointRelease::uorTouchpointReleaseRule8,
+      UorTouchpointRelease::uorTouchpointReleaseTraceNone,
+      UorTouchpointRelease::uorTouchpointReleaseTraceOne,
+      breaksInv007
+    ]
+  },
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv008,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  result: Bool,
+  body: ((((((((((project request class) <? 4) && ((project request audience) <? 4)) && ((project request act) <? 2)) && ((project request grant) <? 3)) && ((project request approval) <? 3)) && ((project request trace) <? 2)) && ((project request facts) <? 2)) && ((project request facts) =? (UorTouchpointRelease::uorTouchpointReleaseFactsChanged))) && (not ((UorTouchpointRelease::uorTouchpointReleaseJudge request) =? (UorTouchpointRelease::uorTouchpointReleaseAnswerRefuse))))
+}
+
+theorem{
+  name: inv008Holds,
+  parameters: [request : UorTouchpointRelease::UorTouchpointReleaseRequest],
+  statement: ((breaksInv008 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorTouchpointRelease::uorTouchpointReleaseActPost,
+      UorTouchpointRelease::uorTouchpointReleaseActRead,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerDraft,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRefuse,
+      UorTouchpointRelease::uorTouchpointReleaseAnswerRelease,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNamed,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalNone,
+      UorTouchpointRelease::uorTouchpointReleaseApprovalOther,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceCore,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceHolder,
+      UorTouchpointRelease::uorTouchpointReleaseAudienceMembers,
+      UorTouchpointRelease::uorTouchpointReleaseAudiencePublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassCore,
+      UorTouchpointRelease::uorTouchpointReleaseClassMembers,
+      UorTouchpointRelease::uorTouchpointReleaseClassPublic,
+      UorTouchpointRelease::uorTouchpointReleaseClassWithheld,
+      UorTouchpointRelease::uorTouchpointReleaseFactsChanged,
+      UorTouchpointRelease::uorTouchpointReleaseFactsSame,
+      UorTouchpointRelease::uorTouchpointReleaseGrantCovers,
+      UorTouchpointRelease::uorTouchpointReleaseGrantExceeds,
+      UorTouchpointRelease::uorTouchpointReleaseGrantNone,
+      UorTouchpointRelease::uorTouchpointReleaseJudge,
+      UorTouchpointRelease::uorTouchpointReleaseRule1,
+      UorTouchpointRelease::uorTouchpointReleaseRule2,
+      UorTouchpointRelease::uorTouchpointReleaseRule3,
+      UorTouchpointRelease::uorTouchpointReleaseRule4,
+      UorTouchpointRelease::uorTouchpointReleaseRule5,
+      UorTouchpointRelease::uorTouchpointReleaseRule6,
+      UorTouchpointRelease::uorTouchpointReleaseRule7,
+      UorTouchpointRelease::uorTouchpointReleaseRule8,
+      UorTouchpointRelease::uorTouchpointReleaseTraceNone,
+      UorTouchpointRelease::uorTouchpointReleaseTraceOne,
+      breaksInv008
+    ]
+  },
+  axioms: [Classical.choice, Quot.sound, propext]
+}
+\end{semanticmodule}
+\end{lexlean}

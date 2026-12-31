@@ -1,0 +1,235 @@
+\begin{lexlean}{UorTouchpointClass}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{Foundation.Bytes}
+\importmodule{Foundation.View.Text.V1.Model}
+\title{Text application model}
+\begin{semanticmodule}
+definition{name: uorTouchpointClassKindOwned, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTouchpointClassKindInternal, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTouchpointClassKindForum, parameters: [], result: Nat, body: 2}
+
+definition{name: uorTouchpointClassKindPartner, parameters: [], result: Nat, body: 3}
+
+definition{name: uorTouchpointClassKindFunder, parameters: [], result: Nat, body: 4}
+
+definition{name: uorTouchpointClassKindPerson, parameters: [], result: Nat, body: 5}
+
+definition{name: uorTouchpointClassReachWorld, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTouchpointClassReachMembers, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTouchpointClassReachInvited, parameters: [], result: Nat, body: 2}
+
+definition{name: uorTouchpointClassReachDirect, parameters: [], result: Nat, body: 3}
+
+definition{name: uorTouchpointClassBasisConfirmed, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTouchpointClassBasisGuessed, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTouchpointClassAnswerPublic, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTouchpointClassAnswerMembers, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTouchpointClassAnswerCore, parameters: [], result: Nat, body: 2}
+
+definition{name: uorTouchpointClassAnswerWithheld, parameters: [], result: Nat, body: 3}
+
+structure{
+  name: UorTouchpointClassRequest,
+  type_parameters: [],
+  parameters: [],
+  fields: [{name: kind, type: Nat}, {name: reach, type: Nat}, {name: basis, type: Nat}]
+}
+
+definition{
+  name: uorTouchpointClassByteAt,
+  parameters: [s : Bytes, i : Nat],
+  result: (Option Nat),
+  body: (match (prim index s i : (Option UInt8))
+    | Option.none => (ctor Option.none [Nat])
+    | Option.some b => (ctor Option.some [Nat] (prim to_nat b : Nat))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointClassDigitsValue,
+  parameters: [s : Bytes, i : Nat, acc : Nat, fuel : Nat],
+  result: (Option Nat),
+  body: (match fuel
+    | Nat.zero => (ctor Option.some [Nat] acc)
+    | Nat.succ rest => (match (uorTouchpointClassByteAt s i)
+      | Option.none => (ctor Option.none [Nat])
+      | Option.some d => (if ((d <? 48) || (57 <? d)) then (ctor Option.none [Nat]) else (uorTouchpointClassDigitsValue s (i + 1) ((prim multiply acc 10 : Nat) + (prim subtract d 48 : Nat)) rest)))),
+  axioms: [Quot.sound, propext],
+  recursive_argument: fuel
+}
+
+definition{
+  name: uorTouchpointClassParseDigits,
+  parameters: [s : Bytes],
+  result: (Option Nat),
+  body: (if ((Foundation.Bytes::byteLength s) =? 0) then (ctor Option.none [Nat]) else (if (18 <? (Foundation.Bytes::byteLength s)) then (ctor Option.none [Nat]) else (match (uorTouchpointClassByteAt s 0)
+    | Option.none => (ctor Option.none [Nat])
+    | Option.some lead => (if ((lead =? 48) && (1 <? (Foundation.Bytes::byteLength s))) then (ctor Option.none [Nat]) else (uorTouchpointClassDigitsValue s 0 0 (Foundation.Bytes::byteLength s)))))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointClassParseNumber,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (uorTouchpointClassParseDigits value),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointClassParseKind,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x6f776e6564 : Bool) then (ctor Option.some [Nat] (uorTouchpointClassKindOwned)) else (if (prim equal value 0x696e7465726e616c : Bool) then (ctor Option.some [Nat] (uorTouchpointClassKindInternal)) else (if (prim equal value 0x666f72756d : Bool) then (ctor Option.some [Nat] (uorTouchpointClassKindForum)) else (if (prim equal value 0x706172746e6572 : Bool) then (ctor Option.some [Nat] (uorTouchpointClassKindPartner)) else (if (prim equal value 0x66756e646572 : Bool) then (ctor Option.some [Nat] (uorTouchpointClassKindFunder)) else (if (prim equal value 0x706572736f6e : Bool) then (ctor Option.some [Nat] (uorTouchpointClassKindPerson)) else (ctor Option.none [Nat])))))))
+}
+
+definition{
+  name: uorTouchpointClassParseReach,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x776f726c64 : Bool) then (ctor Option.some [Nat] (uorTouchpointClassReachWorld)) else (if (prim equal value 0x6d656d62657273 : Bool) then (ctor Option.some [Nat] (uorTouchpointClassReachMembers)) else (if (prim equal value 0x696e7669746564 : Bool) then (ctor Option.some [Nat] (uorTouchpointClassReachInvited)) else (if (prim equal value 0x646972656374 : Bool) then (ctor Option.some [Nat] (uorTouchpointClassReachDirect)) else (ctor Option.none [Nat])))))
+}
+
+definition{
+  name: uorTouchpointClassParseBasis,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x636f6e6669726d6564 : Bool) then (ctor Option.some [Nat] (uorTouchpointClassBasisConfirmed)) else (if (prim equal value 0x67756573736564 : Bool) then (ctor Option.some [Nat] (uorTouchpointClassBasisGuessed)) else (ctor Option.none [Nat])))
+}
+
+definition{
+  name: uorTouchpointClassSliceOf,
+  parameters: [s : Bytes, start : Nat, count : Nat],
+  result: Bytes,
+  body: (match (prim slice s start count : (Option Bytes))
+    | Option.none => 0x
+    | Option.some part => part)
+}
+
+definition{
+  name: uorTouchpointClassFieldEnd,
+  parameters: [s : Bytes, i : Nat, fuel : Nat],
+  result: Nat,
+  body: (match fuel
+    | Nat.zero => i
+    | Nat.succ rest => (match (uorTouchpointClassByteAt s i)
+      | Option.none => i
+      | Option.some d => (if (d =? 32) then i else (uorTouchpointClassFieldEnd s (i + 1) rest)))),
+  axioms: [Quot.sound, propext],
+  recursive_argument: fuel
+}
+
+definition{
+  name: uorTouchpointClassDecodeField3,
+  parameters: [s : Bytes, start : Nat, v1 : Nat, v2 : Nat],
+  result: (Option UorTouchpointClassRequest),
+  body: (let e : Nat := (uorTouchpointClassFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorTouchpointClassParseBasis (uorTouchpointClassSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorTouchpointClassRequest])
+    | Option.some v3 => (if (e =? (Foundation.Bytes::byteLength s)) then (ctor Option.some [UorTouchpointClassRequest] (record UorTouchpointClassRequest {kind := v1, reach := v2, basis := v3})) else (ctor Option.none [UorTouchpointClassRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointClassDecodeField2,
+  parameters: [s : Bytes, start : Nat, v1 : Nat],
+  result: (Option UorTouchpointClassRequest),
+  body: (let e : Nat := (uorTouchpointClassFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorTouchpointClassParseReach (uorTouchpointClassSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorTouchpointClassRequest])
+    | Option.some v2 => (if (e <? (Foundation.Bytes::byteLength s)) then (uorTouchpointClassDecodeField3 s (e + 1) v1 v2) else (ctor Option.none [UorTouchpointClassRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointClassDecodeField1,
+  parameters: [s : Bytes, start : Nat],
+  result: (Option UorTouchpointClassRequest),
+  body: (let e : Nat := (uorTouchpointClassFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorTouchpointClassParseKind (uorTouchpointClassSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorTouchpointClassRequest])
+    | Option.some v1 => (if (e <? (Foundation.Bytes::byteLength s)) then (uorTouchpointClassDecodeField2 s (e + 1) v1) else (ctor Option.none [UorTouchpointClassRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointClassRule1,
+  parameters: [request : UorTouchpointClassRequest],
+  result: Bool,
+  body: ((project request kind) =? (uorTouchpointClassKindPerson))
+}
+
+definition{
+  name: uorTouchpointClassRule2,
+  parameters: [request : UorTouchpointClassRequest],
+  result: Bool,
+  body: ((project request reach) =? (uorTouchpointClassReachDirect))
+}
+
+definition{
+  name: uorTouchpointClassRule3,
+  parameters: [request : UorTouchpointClassRequest],
+  result: Bool,
+  body: ((project request kind) =? (uorTouchpointClassKindFunder))
+}
+
+definition{
+  name: uorTouchpointClassRule4,
+  parameters: [request : UorTouchpointClassRequest],
+  result: Bool,
+  body: ((project request basis) =? (uorTouchpointClassBasisGuessed))
+}
+
+definition{
+  name: uorTouchpointClassRule5,
+  parameters: [request : UorTouchpointClassRequest],
+  result: Bool,
+  body: ((project request kind) =? (uorTouchpointClassKindInternal))
+}
+
+definition{
+  name: uorTouchpointClassRule6,
+  parameters: [request : UorTouchpointClassRequest],
+  result: Bool,
+  body: ((project request reach) =? (uorTouchpointClassReachInvited))
+}
+
+definition{
+  name: uorTouchpointClassRule7,
+  parameters: [request : UorTouchpointClassRequest],
+  result: Bool,
+  body: ((project request reach) =? (uorTouchpointClassReachMembers))
+}
+
+definition{
+  name: uorTouchpointClassJudge,
+  parameters: [request : UorTouchpointClassRequest],
+  result: Nat,
+  body: (if (uorTouchpointClassRule1 request) then (uorTouchpointClassAnswerWithheld) else (if (uorTouchpointClassRule2 request) then (uorTouchpointClassAnswerWithheld) else (if (uorTouchpointClassRule3 request) then (uorTouchpointClassAnswerCore) else (if (uorTouchpointClassRule4 request) then (uorTouchpointClassAnswerCore) else (if (uorTouchpointClassRule5 request) then (uorTouchpointClassAnswerCore) else (if (uorTouchpointClassRule6 request) then (uorTouchpointClassAnswerCore) else (if (uorTouchpointClassRule7 request) then (uorTouchpointClassAnswerMembers) else (uorTouchpointClassAnswerPublic))))))))
+}
+
+definition{
+  name: uorTouchpointClassEncodeAnswer,
+  parameters: [code : Nat],
+  result: Bytes,
+  body: (if (code =? (uorTouchpointClassAnswerPublic)) then 0x7075626c6963 else (if (code =? (uorTouchpointClassAnswerMembers)) then 0x6d656d62657273 else (if (code =? (uorTouchpointClassAnswerCore)) then 0x636f7265 else (if (code =? (uorTouchpointClassAnswerWithheld)) then 0x7769746868656c64 else 0x696e76616c6964))))
+}
+
+definition{
+  name: uorTouchpointClassDispatch,
+  parameters: [value : Bytes],
+  result: Bytes,
+  body: (if (88 <? (Foundation.Bytes::byteLength value)) then 0x696e76616c6964 else (match (uorTouchpointClassDecodeField1 value 0)
+    | Option.none => 0x696e76616c6964
+    | Option.some request => (uorTouchpointClassEncodeAnswer (uorTouchpointClassJudge request)))),
+  axioms: [Quot.sound, propext]
+}
+\end{semanticmodule}
+\end{lexlean}

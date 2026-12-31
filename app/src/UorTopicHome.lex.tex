@@ -1,0 +1,192 @@
+\begin{lexlean}{UorTopicHome}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{Foundation.Bytes}
+\importmodule{Foundation.View.Text.V1.Model}
+\title{Text application model}
+\begin{semanticmodule}
+definition{name: uorTopicHomeTopicCommunity, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTopicHomeTopicChannels, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTopicHomeTopicGovernance, parameters: [], result: Nat, body: 2}
+
+definition{name: uorTopicHomeTopicPrism, parameters: [], result: Nat, body: 3}
+
+definition{name: uorTopicHomeTopicFunding, parameters: [], result: Nat, body: 4}
+
+definition{name: uorTopicHomeTopicCore, parameters: [], result: Nat, body: 5}
+
+definition{name: uorTopicHomeTopicAaif, parameters: [], result: Nat, body: 6}
+
+definition{name: uorTopicHomeTopicCcg, parameters: [], result: Nat, body: 7}
+
+definition{name: uorTopicHomeTopicNanda, parameters: [], result: Nat, body: 8}
+
+definition{name: uorTopicHomeAnswerDiscord, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTopicHomeAnswerDotgithub, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTopicHomeAnswerGithub, parameters: [], result: Nat, body: 2}
+
+definition{name: uorTopicHomeAnswerRegister, parameters: [], result: Nat, body: 3}
+
+definition{name: uorTopicHomeAnswerMeeting, parameters: [], result: Nat, body: 4}
+
+definition{name: uorTopicHomeAnswerTheirs, parameters: [], result: Nat, body: 5}
+
+structure{
+  name: UorTopicHomeRequest,
+  type_parameters: [],
+  parameters: [],
+  fields: [{name: topic, type: Nat}]
+}
+
+definition{
+  name: uorTopicHomeByteAt,
+  parameters: [s : Bytes, i : Nat],
+  result: (Option Nat),
+  body: (match (prim index s i : (Option UInt8))
+    | Option.none => (ctor Option.none [Nat])
+    | Option.some b => (ctor Option.some [Nat] (prim to_nat b : Nat))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTopicHomeDigitsValue,
+  parameters: [s : Bytes, i : Nat, acc : Nat, fuel : Nat],
+  result: (Option Nat),
+  body: (match fuel
+    | Nat.zero => (ctor Option.some [Nat] acc)
+    | Nat.succ rest => (match (uorTopicHomeByteAt s i)
+      | Option.none => (ctor Option.none [Nat])
+      | Option.some d => (if ((d <? 48) || (57 <? d)) then (ctor Option.none [Nat]) else (uorTopicHomeDigitsValue s (i + 1) ((prim multiply acc 10 : Nat) + (prim subtract d 48 : Nat)) rest)))),
+  axioms: [Quot.sound, propext],
+  recursive_argument: fuel
+}
+
+definition{
+  name: uorTopicHomeParseDigits,
+  parameters: [s : Bytes],
+  result: (Option Nat),
+  body: (if ((Foundation.Bytes::byteLength s) =? 0) then (ctor Option.none [Nat]) else (if (18 <? (Foundation.Bytes::byteLength s)) then (ctor Option.none [Nat]) else (match (uorTopicHomeByteAt s 0)
+    | Option.none => (ctor Option.none [Nat])
+    | Option.some lead => (if ((lead =? 48) && (1 <? (Foundation.Bytes::byteLength s))) then (ctor Option.none [Nat]) else (uorTopicHomeDigitsValue s 0 0 (Foundation.Bytes::byteLength s)))))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTopicHomeParseNumber,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (uorTopicHomeParseDigits value),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTopicHomeParseTopic,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x636f6d6d756e697479 : Bool) then (ctor Option.some [Nat] (uorTopicHomeTopicCommunity)) else (if (prim equal value 0x6368616e6e656c73 : Bool) then (ctor Option.some [Nat] (uorTopicHomeTopicChannels)) else (if (prim equal value 0x676f7665726e616e6365 : Bool) then (ctor Option.some [Nat] (uorTopicHomeTopicGovernance)) else (if (prim equal value 0x707269736d : Bool) then (ctor Option.some [Nat] (uorTopicHomeTopicPrism)) else (if (prim equal value 0x66756e64696e67 : Bool) then (ctor Option.some [Nat] (uorTopicHomeTopicFunding)) else (if (prim equal value 0x636f7265 : Bool) then (ctor Option.some [Nat] (uorTopicHomeTopicCore)) else (if (prim equal value 0x61616966 : Bool) then (ctor Option.some [Nat] (uorTopicHomeTopicAaif)) else (if (prim equal value 0x636367 : Bool) then (ctor Option.some [Nat] (uorTopicHomeTopicCcg)) else (if (prim equal value 0x6e616e6461 : Bool) then (ctor Option.some [Nat] (uorTopicHomeTopicNanda)) else (ctor Option.none [Nat]))))))))))
+}
+
+definition{
+  name: uorTopicHomeSliceOf,
+  parameters: [s : Bytes, start : Nat, count : Nat],
+  result: Bytes,
+  body: (match (prim slice s start count : (Option Bytes))
+    | Option.none => 0x
+    | Option.some part => part)
+}
+
+definition{
+  name: uorTopicHomeFieldEnd,
+  parameters: [s : Bytes, i : Nat, fuel : Nat],
+  result: Nat,
+  body: (match fuel
+    | Nat.zero => i
+    | Nat.succ rest => (match (uorTopicHomeByteAt s i)
+      | Option.none => i
+      | Option.some d => (if (d =? 32) then i else (uorTopicHomeFieldEnd s (i + 1) rest)))),
+  axioms: [Quot.sound, propext],
+  recursive_argument: fuel
+}
+
+definition{
+  name: uorTopicHomeDecodeField1,
+  parameters: [s : Bytes, start : Nat],
+  result: (Option UorTopicHomeRequest),
+  body: (let e : Nat := (uorTopicHomeFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorTopicHomeParseTopic (uorTopicHomeSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorTopicHomeRequest])
+    | Option.some v1 => (if (e =? (Foundation.Bytes::byteLength s)) then (ctor Option.some [UorTopicHomeRequest] (record UorTopicHomeRequest {topic := v1})) else (ctor Option.none [UorTopicHomeRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTopicHomeRule1,
+  parameters: [request : UorTopicHomeRequest],
+  result: Bool,
+  body: ((project request topic) =? (uorTopicHomeTopicCommunity))
+}
+
+definition{
+  name: uorTopicHomeRule2,
+  parameters: [request : UorTopicHomeRequest],
+  result: Bool,
+  body: ((project request topic) =? (uorTopicHomeTopicChannels))
+}
+
+definition{
+  name: uorTopicHomeRule3,
+  parameters: [request : UorTopicHomeRequest],
+  result: Bool,
+  body: ((project request topic) =? (uorTopicHomeTopicGovernance))
+}
+
+definition{
+  name: uorTopicHomeRule4,
+  parameters: [request : UorTopicHomeRequest],
+  result: Bool,
+  body: ((project request topic) =? (uorTopicHomeTopicPrism))
+}
+
+definition{
+  name: uorTopicHomeRule5,
+  parameters: [request : UorTopicHomeRequest],
+  result: Bool,
+  body: ((project request topic) =? (uorTopicHomeTopicFunding))
+}
+
+definition{
+  name: uorTopicHomeRule6,
+  parameters: [request : UorTopicHomeRequest],
+  result: Bool,
+  body: ((project request topic) =? (uorTopicHomeTopicCore))
+}
+
+definition{
+  name: uorTopicHomeJudge,
+  parameters: [request : UorTopicHomeRequest],
+  result: Nat,
+  body: (if (uorTopicHomeRule1 request) then (uorTopicHomeAnswerDiscord) else (if (uorTopicHomeRule2 request) then (uorTopicHomeAnswerDiscord) else (if (uorTopicHomeRule3 request) then (uorTopicHomeAnswerDotgithub) else (if (uorTopicHomeRule4 request) then (uorTopicHomeAnswerGithub) else (if (uorTopicHomeRule5 request) then (uorTopicHomeAnswerRegister) else (if (uorTopicHomeRule6 request) then (uorTopicHomeAnswerDiscord) else (uorTopicHomeAnswerTheirs)))))))
+}
+
+definition{
+  name: uorTopicHomeEncodeAnswer,
+  parameters: [code : Nat],
+  result: Bytes,
+  body: (if (code =? (uorTopicHomeAnswerDiscord)) then 0x646973636f7264 else (if (code =? (uorTopicHomeAnswerDotgithub)) then 0x646f74676974687562 else (if (code =? (uorTopicHomeAnswerGithub)) then 0x676974687562 else (if (code =? (uorTopicHomeAnswerRegister)) then 0x7265676973746572 else (if (code =? (uorTopicHomeAnswerMeeting)) then 0x6d656574696e67 else (if (code =? (uorTopicHomeAnswerTheirs)) then 0x746865697273 else 0x696e76616c6964))))))
+}
+
+definition{
+  name: uorTopicHomeDispatch,
+  parameters: [value : Bytes],
+  result: Bytes,
+  body: (if (64 <? (Foundation.Bytes::byteLength value)) then 0x696e76616c6964 else (match (uorTopicHomeDecodeField1 value 0)
+    | Option.none => 0x696e76616c6964
+    | Option.some request => (uorTopicHomeEncodeAnswer (uorTopicHomeJudge request)))),
+  axioms: [Quot.sound, propext]
+}
+\end{semanticmodule}
+\end{lexlean}

@@ -1,0 +1,228 @@
+\begin{lexlean}{UorPlanPhase}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{Foundation.Bytes}
+\importmodule{Foundation.View.Text.V1.Model}
+\title{Text application model}
+\begin{semanticmodule}
+definition{name: uorPlanPhaseAdoptedNo, parameters: [], result: Nat, body: 0}
+
+definition{name: uorPlanPhaseAdoptedYes, parameters: [], result: Nat, body: 1}
+
+definition{name: uorPlanPhasePublishedNo, parameters: [], result: Nat, body: 0}
+
+definition{name: uorPlanPhasePublishedYes, parameters: [], result: Nat, body: 1}
+
+definition{name: uorPlanPhaseHomeNo, parameters: [], result: Nat, body: 0}
+
+definition{name: uorPlanPhaseHomeYes, parameters: [], result: Nat, body: 1}
+
+definition{name: uorPlanPhaseHoldersNo, parameters: [], result: Nat, body: 0}
+
+definition{name: uorPlanPhaseHoldersYes, parameters: [], result: Nat, body: 1}
+
+definition{name: uorPlanPhaseAnswerOne, parameters: [], result: Nat, body: 0}
+
+definition{name: uorPlanPhaseAnswerTwo, parameters: [], result: Nat, body: 1}
+
+definition{name: uorPlanPhaseAnswerThree, parameters: [], result: Nat, body: 2}
+
+definition{name: uorPlanPhaseAnswerDone, parameters: [], result: Nat, body: 3}
+
+structure{
+  name: UorPlanPhaseRequest,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: adopted, type: Nat},
+    {name: published, type: Nat},
+    {name: home, type: Nat},
+    {name: holders, type: Nat}
+  ]
+}
+
+definition{
+  name: uorPlanPhaseByteAt,
+  parameters: [s : Bytes, i : Nat],
+  result: (Option Nat),
+  body: (match (prim index s i : (Option UInt8))
+    | Option.none => (ctor Option.none [Nat])
+    | Option.some b => (ctor Option.some [Nat] (prim to_nat b : Nat))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorPlanPhaseDigitsValue,
+  parameters: [s : Bytes, i : Nat, acc : Nat, fuel : Nat],
+  result: (Option Nat),
+  body: (match fuel
+    | Nat.zero => (ctor Option.some [Nat] acc)
+    | Nat.succ rest => (match (uorPlanPhaseByteAt s i)
+      | Option.none => (ctor Option.none [Nat])
+      | Option.some d => (if ((d <? 48) || (57 <? d)) then (ctor Option.none [Nat]) else (uorPlanPhaseDigitsValue s (i + 1) ((prim multiply acc 10 : Nat) + (prim subtract d 48 : Nat)) rest)))),
+  axioms: [Quot.sound, propext],
+  recursive_argument: fuel
+}
+
+definition{
+  name: uorPlanPhaseParseDigits,
+  parameters: [s : Bytes],
+  result: (Option Nat),
+  body: (if ((Foundation.Bytes::byteLength s) =? 0) then (ctor Option.none [Nat]) else (if (18 <? (Foundation.Bytes::byteLength s)) then (ctor Option.none [Nat]) else (match (uorPlanPhaseByteAt s 0)
+    | Option.none => (ctor Option.none [Nat])
+    | Option.some lead => (if ((lead =? 48) && (1 <? (Foundation.Bytes::byteLength s))) then (ctor Option.none [Nat]) else (uorPlanPhaseDigitsValue s 0 0 (Foundation.Bytes::byteLength s)))))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorPlanPhaseParseNumber,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (uorPlanPhaseParseDigits value),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorPlanPhaseParseAdopted,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x6e6f : Bool) then (ctor Option.some [Nat] (uorPlanPhaseAdoptedNo)) else (if (prim equal value 0x796573 : Bool) then (ctor Option.some [Nat] (uorPlanPhaseAdoptedYes)) else (ctor Option.none [Nat])))
+}
+
+definition{
+  name: uorPlanPhaseParsePublished,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x6e6f : Bool) then (ctor Option.some [Nat] (uorPlanPhasePublishedNo)) else (if (prim equal value 0x796573 : Bool) then (ctor Option.some [Nat] (uorPlanPhasePublishedYes)) else (ctor Option.none [Nat])))
+}
+
+definition{
+  name: uorPlanPhaseParseHome,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x6e6f : Bool) then (ctor Option.some [Nat] (uorPlanPhaseHomeNo)) else (if (prim equal value 0x796573 : Bool) then (ctor Option.some [Nat] (uorPlanPhaseHomeYes)) else (ctor Option.none [Nat])))
+}
+
+definition{
+  name: uorPlanPhaseParseHolders,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x6e6f : Bool) then (ctor Option.some [Nat] (uorPlanPhaseHoldersNo)) else (if (prim equal value 0x796573 : Bool) then (ctor Option.some [Nat] (uorPlanPhaseHoldersYes)) else (ctor Option.none [Nat])))
+}
+
+definition{
+  name: uorPlanPhaseSliceOf,
+  parameters: [s : Bytes, start : Nat, count : Nat],
+  result: Bytes,
+  body: (match (prim slice s start count : (Option Bytes))
+    | Option.none => 0x
+    | Option.some part => part)
+}
+
+definition{
+  name: uorPlanPhaseFieldEnd,
+  parameters: [s : Bytes, i : Nat, fuel : Nat],
+  result: Nat,
+  body: (match fuel
+    | Nat.zero => i
+    | Nat.succ rest => (match (uorPlanPhaseByteAt s i)
+      | Option.none => i
+      | Option.some d => (if (d =? 32) then i else (uorPlanPhaseFieldEnd s (i + 1) rest)))),
+  axioms: [Quot.sound, propext],
+  recursive_argument: fuel
+}
+
+definition{
+  name: uorPlanPhaseDecodeField4,
+  parameters: [s : Bytes, start : Nat, v1 : Nat, v2 : Nat, v3 : Nat],
+  result: (Option UorPlanPhaseRequest),
+  body: (let e : Nat := (uorPlanPhaseFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorPlanPhaseParseHolders (uorPlanPhaseSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorPlanPhaseRequest])
+    | Option.some v4 => (if (e =? (Foundation.Bytes::byteLength s)) then (ctor Option.some [UorPlanPhaseRequest] (record UorPlanPhaseRequest {adopted := v1, published := v2, home := v3, holders := v4})) else (ctor Option.none [UorPlanPhaseRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorPlanPhaseDecodeField3,
+  parameters: [s : Bytes, start : Nat, v1 : Nat, v2 : Nat],
+  result: (Option UorPlanPhaseRequest),
+  body: (let e : Nat := (uorPlanPhaseFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorPlanPhaseParseHome (uorPlanPhaseSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorPlanPhaseRequest])
+    | Option.some v3 => (if (e <? (Foundation.Bytes::byteLength s)) then (uorPlanPhaseDecodeField4 s (e + 1) v1 v2 v3) else (ctor Option.none [UorPlanPhaseRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorPlanPhaseDecodeField2,
+  parameters: [s : Bytes, start : Nat, v1 : Nat],
+  result: (Option UorPlanPhaseRequest),
+  body: (let e : Nat := (uorPlanPhaseFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorPlanPhaseParsePublished (uorPlanPhaseSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorPlanPhaseRequest])
+    | Option.some v2 => (if (e <? (Foundation.Bytes::byteLength s)) then (uorPlanPhaseDecodeField3 s (e + 1) v1 v2) else (ctor Option.none [UorPlanPhaseRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorPlanPhaseDecodeField1,
+  parameters: [s : Bytes, start : Nat],
+  result: (Option UorPlanPhaseRequest),
+  body: (let e : Nat := (uorPlanPhaseFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorPlanPhaseParseAdopted (uorPlanPhaseSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorPlanPhaseRequest])
+    | Option.some v1 => (if (e <? (Foundation.Bytes::byteLength s)) then (uorPlanPhaseDecodeField2 s (e + 1) v1) else (ctor Option.none [UorPlanPhaseRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorPlanPhaseRule1,
+  parameters: [request : UorPlanPhaseRequest],
+  result: Bool,
+  body: ((project request adopted) =? (uorPlanPhaseAdoptedNo))
+}
+
+definition{
+  name: uorPlanPhaseRule2,
+  parameters: [request : UorPlanPhaseRequest],
+  result: Bool,
+  body: ((project request published) =? (uorPlanPhasePublishedNo))
+}
+
+definition{
+  name: uorPlanPhaseRule3,
+  parameters: [request : UorPlanPhaseRequest],
+  result: Bool,
+  body: ((project request home) =? (uorPlanPhaseHomeNo))
+}
+
+definition{
+  name: uorPlanPhaseRule4,
+  parameters: [request : UorPlanPhaseRequest],
+  result: Bool,
+  body: ((project request holders) =? (uorPlanPhaseHoldersNo))
+}
+
+definition{
+  name: uorPlanPhaseJudge,
+  parameters: [request : UorPlanPhaseRequest],
+  result: Nat,
+  body: (if (uorPlanPhaseRule1 request) then (uorPlanPhaseAnswerOne) else (if (uorPlanPhaseRule2 request) then (uorPlanPhaseAnswerTwo) else (if (uorPlanPhaseRule3 request) then (uorPlanPhaseAnswerThree) else (if (uorPlanPhaseRule4 request) then (uorPlanPhaseAnswerThree) else (uorPlanPhaseAnswerDone)))))
+}
+
+definition{
+  name: uorPlanPhaseEncodeAnswer,
+  parameters: [code : Nat],
+  result: Bytes,
+  body: (if (code =? (uorPlanPhaseAnswerOne)) then 0x6f6e65 else (if (code =? (uorPlanPhaseAnswerTwo)) then 0x74776f else (if (code =? (uorPlanPhaseAnswerThree)) then 0x7468726565 else (if (code =? (uorPlanPhaseAnswerDone)) then 0x646f6e65 else 0x696e76616c6964))))
+}
+
+definition{
+  name: uorPlanPhaseDispatch,
+  parameters: [value : Bytes],
+  result: Bytes,
+  body: (if (112 <? (Foundation.Bytes::byteLength value)) then 0x696e76616c6964 else (match (uorPlanPhaseDecodeField1 value 0)
+    | Option.none => 0x696e76616c6964
+    | Option.some request => (uorPlanPhaseEncodeAnswer (uorPlanPhaseJudge request)))),
+  axioms: [Quot.sound, propext]
+}
+\end{semanticmodule}
+\end{lexlean}

@@ -1,0 +1,332 @@
+\begin{lexlean}{UorTouchpointRelease}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{Foundation.Bytes}
+\importmodule{Foundation.View.Text.V1.Model}
+\title{Text application model}
+\begin{semanticmodule}
+definition{name: uorTouchpointReleaseClassPublic, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTouchpointReleaseClassMembers, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTouchpointReleaseClassCore, parameters: [], result: Nat, body: 2}
+
+definition{name: uorTouchpointReleaseClassWithheld, parameters: [], result: Nat, body: 3}
+
+definition{name: uorTouchpointReleaseAudiencePublic, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTouchpointReleaseAudienceMembers, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTouchpointReleaseAudienceCore, parameters: [], result: Nat, body: 2}
+
+definition{name: uorTouchpointReleaseAudienceHolder, parameters: [], result: Nat, body: 3}
+
+definition{name: uorTouchpointReleaseActRead, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTouchpointReleaseActPost, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTouchpointReleaseGrantCovers, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTouchpointReleaseGrantExceeds, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTouchpointReleaseGrantNone, parameters: [], result: Nat, body: 2}
+
+definition{name: uorTouchpointReleaseApprovalNamed, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTouchpointReleaseApprovalOther, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTouchpointReleaseApprovalNone, parameters: [], result: Nat, body: 2}
+
+definition{name: uorTouchpointReleaseTraceOne, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTouchpointReleaseTraceNone, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTouchpointReleaseFactsSame, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTouchpointReleaseFactsChanged, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTouchpointReleaseAnswerRelease, parameters: [], result: Nat, body: 0}
+
+definition{name: uorTouchpointReleaseAnswerDraft, parameters: [], result: Nat, body: 1}
+
+definition{name: uorTouchpointReleaseAnswerRefuse, parameters: [], result: Nat, body: 2}
+
+structure{
+  name: UorTouchpointReleaseRequest,
+  type_parameters: [],
+  parameters: [],
+  fields: [
+    {name: class, type: Nat},
+    {name: audience, type: Nat},
+    {name: act, type: Nat},
+    {name: grant, type: Nat},
+    {name: approval, type: Nat},
+    {name: trace, type: Nat},
+    {name: facts, type: Nat}
+  ]
+}
+
+definition{
+  name: uorTouchpointReleaseByteAt,
+  parameters: [s : Bytes, i : Nat],
+  result: (Option Nat),
+  body: (match (prim index s i : (Option UInt8))
+    | Option.none => (ctor Option.none [Nat])
+    | Option.some b => (ctor Option.some [Nat] (prim to_nat b : Nat))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointReleaseDigitsValue,
+  parameters: [s : Bytes, i : Nat, acc : Nat, fuel : Nat],
+  result: (Option Nat),
+  body: (match fuel
+    | Nat.zero => (ctor Option.some [Nat] acc)
+    | Nat.succ rest => (match (uorTouchpointReleaseByteAt s i)
+      | Option.none => (ctor Option.none [Nat])
+      | Option.some d => (if ((d <? 48) || (57 <? d)) then (ctor Option.none [Nat]) else (uorTouchpointReleaseDigitsValue s (i + 1) ((prim multiply acc 10 : Nat) + (prim subtract d 48 : Nat)) rest)))),
+  axioms: [Quot.sound, propext],
+  recursive_argument: fuel
+}
+
+definition{
+  name: uorTouchpointReleaseParseDigits,
+  parameters: [s : Bytes],
+  result: (Option Nat),
+  body: (if ((Foundation.Bytes::byteLength s) =? 0) then (ctor Option.none [Nat]) else (if (18 <? (Foundation.Bytes::byteLength s)) then (ctor Option.none [Nat]) else (match (uorTouchpointReleaseByteAt s 0)
+    | Option.none => (ctor Option.none [Nat])
+    | Option.some lead => (if ((lead =? 48) && (1 <? (Foundation.Bytes::byteLength s))) then (ctor Option.none [Nat]) else (uorTouchpointReleaseDigitsValue s 0 0 (Foundation.Bytes::byteLength s)))))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointReleaseParseNumber,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (uorTouchpointReleaseParseDigits value),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointReleaseParseClass,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x7075626c6963 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseClassPublic)) else (if (prim equal value 0x6d656d62657273 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseClassMembers)) else (if (prim equal value 0x636f7265 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseClassCore)) else (if (prim equal value 0x7769746868656c64 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseClassWithheld)) else (ctor Option.none [Nat])))))
+}
+
+definition{
+  name: uorTouchpointReleaseParseAudience,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x7075626c6963 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseAudiencePublic)) else (if (prim equal value 0x6d656d62657273 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseAudienceMembers)) else (if (prim equal value 0x636f7265 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseAudienceCore)) else (if (prim equal value 0x686f6c646572 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseAudienceHolder)) else (ctor Option.none [Nat])))))
+}
+
+definition{
+  name: uorTouchpointReleaseParseAct,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x72656164 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseActRead)) else (if (prim equal value 0x706f7374 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseActPost)) else (ctor Option.none [Nat])))
+}
+
+definition{
+  name: uorTouchpointReleaseParseGrant,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x636f76657273 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseGrantCovers)) else (if (prim equal value 0x65786365656473 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseGrantExceeds)) else (if (prim equal value 0x6e6f6e65 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseGrantNone)) else (ctor Option.none [Nat]))))
+}
+
+definition{
+  name: uorTouchpointReleaseParseApproval,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x6e616d6564 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseApprovalNamed)) else (if (prim equal value 0x6f74686572 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseApprovalOther)) else (if (prim equal value 0x6e6f6e65 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseApprovalNone)) else (ctor Option.none [Nat]))))
+}
+
+definition{
+  name: uorTouchpointReleaseParseTrace,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x6f6e65 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseTraceOne)) else (if (prim equal value 0x6e6f6e65 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseTraceNone)) else (ctor Option.none [Nat])))
+}
+
+definition{
+  name: uorTouchpointReleaseParseFacts,
+  parameters: [value : Bytes],
+  result: (Option Nat),
+  body: (if (prim equal value 0x73616d65 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseFactsSame)) else (if (prim equal value 0x6368616e676564 : Bool) then (ctor Option.some [Nat] (uorTouchpointReleaseFactsChanged)) else (ctor Option.none [Nat])))
+}
+
+definition{
+  name: uorTouchpointReleaseSliceOf,
+  parameters: [s : Bytes, start : Nat, count : Nat],
+  result: Bytes,
+  body: (match (prim slice s start count : (Option Bytes))
+    | Option.none => 0x
+    | Option.some part => part)
+}
+
+definition{
+  name: uorTouchpointReleaseFieldEnd,
+  parameters: [s : Bytes, i : Nat, fuel : Nat],
+  result: Nat,
+  body: (match fuel
+    | Nat.zero => i
+    | Nat.succ rest => (match (uorTouchpointReleaseByteAt s i)
+      | Option.none => i
+      | Option.some d => (if (d =? 32) then i else (uorTouchpointReleaseFieldEnd s (i + 1) rest)))),
+  axioms: [Quot.sound, propext],
+  recursive_argument: fuel
+}
+
+definition{
+  name: uorTouchpointReleaseDecodeField7,
+  parameters: [s : Bytes, start : Nat, v1 : Nat, v2 : Nat, v3 : Nat, v4 : Nat, v5 : Nat, v6 : Nat],
+  result: (Option UorTouchpointReleaseRequest),
+  body: (let e : Nat := (uorTouchpointReleaseFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorTouchpointReleaseParseFacts (uorTouchpointReleaseSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorTouchpointReleaseRequest])
+    | Option.some v7 => (if (e =? (Foundation.Bytes::byteLength s)) then (ctor Option.some [UorTouchpointReleaseRequest] (record UorTouchpointReleaseRequest {class := v1, audience := v2, act := v3, grant := v4, approval := v5, trace := v6, facts := v7})) else (ctor Option.none [UorTouchpointReleaseRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointReleaseDecodeField6,
+  parameters: [s : Bytes, start : Nat, v1 : Nat, v2 : Nat, v3 : Nat, v4 : Nat, v5 : Nat],
+  result: (Option UorTouchpointReleaseRequest),
+  body: (let e : Nat := (uorTouchpointReleaseFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorTouchpointReleaseParseTrace (uorTouchpointReleaseSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorTouchpointReleaseRequest])
+    | Option.some v6 => (if (e <? (Foundation.Bytes::byteLength s)) then (uorTouchpointReleaseDecodeField7 s (e + 1) v1 v2 v3 v4 v5 v6) else (ctor Option.none [UorTouchpointReleaseRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointReleaseDecodeField5,
+  parameters: [s : Bytes, start : Nat, v1 : Nat, v2 : Nat, v3 : Nat, v4 : Nat],
+  result: (Option UorTouchpointReleaseRequest),
+  body: (let e : Nat := (uorTouchpointReleaseFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorTouchpointReleaseParseApproval (uorTouchpointReleaseSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorTouchpointReleaseRequest])
+    | Option.some v5 => (if (e <? (Foundation.Bytes::byteLength s)) then (uorTouchpointReleaseDecodeField6 s (e + 1) v1 v2 v3 v4 v5) else (ctor Option.none [UorTouchpointReleaseRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointReleaseDecodeField4,
+  parameters: [s : Bytes, start : Nat, v1 : Nat, v2 : Nat, v3 : Nat],
+  result: (Option UorTouchpointReleaseRequest),
+  body: (let e : Nat := (uorTouchpointReleaseFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorTouchpointReleaseParseGrant (uorTouchpointReleaseSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorTouchpointReleaseRequest])
+    | Option.some v4 => (if (e <? (Foundation.Bytes::byteLength s)) then (uorTouchpointReleaseDecodeField5 s (e + 1) v1 v2 v3 v4) else (ctor Option.none [UorTouchpointReleaseRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointReleaseDecodeField3,
+  parameters: [s : Bytes, start : Nat, v1 : Nat, v2 : Nat],
+  result: (Option UorTouchpointReleaseRequest),
+  body: (let e : Nat := (uorTouchpointReleaseFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorTouchpointReleaseParseAct (uorTouchpointReleaseSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorTouchpointReleaseRequest])
+    | Option.some v3 => (if (e <? (Foundation.Bytes::byteLength s)) then (uorTouchpointReleaseDecodeField4 s (e + 1) v1 v2 v3) else (ctor Option.none [UorTouchpointReleaseRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointReleaseDecodeField2,
+  parameters: [s : Bytes, start : Nat, v1 : Nat],
+  result: (Option UorTouchpointReleaseRequest),
+  body: (let e : Nat := (uorTouchpointReleaseFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorTouchpointReleaseParseAudience (uorTouchpointReleaseSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorTouchpointReleaseRequest])
+    | Option.some v2 => (if (e <? (Foundation.Bytes::byteLength s)) then (uorTouchpointReleaseDecodeField3 s (e + 1) v1 v2) else (ctor Option.none [UorTouchpointReleaseRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointReleaseDecodeField1,
+  parameters: [s : Bytes, start : Nat],
+  result: (Option UorTouchpointReleaseRequest),
+  body: (let e : Nat := (uorTouchpointReleaseFieldEnd s start (Foundation.Bytes::byteLength s)); (match (uorTouchpointReleaseParseClass (uorTouchpointReleaseSliceOf s start (prim subtract e start : Nat)))
+    | Option.none => (ctor Option.none [UorTouchpointReleaseRequest])
+    | Option.some v1 => (if (e <? (Foundation.Bytes::byteLength s)) then (uorTouchpointReleaseDecodeField2 s (e + 1) v1) else (ctor Option.none [UorTouchpointReleaseRequest])))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: uorTouchpointReleaseRule1,
+  parameters: [request : UorTouchpointReleaseRequest],
+  result: Bool,
+  body: (((project request class) =? (uorTouchpointReleaseClassWithheld)) && (not ((project request audience) =? (uorTouchpointReleaseAudienceHolder))))
+}
+
+definition{
+  name: uorTouchpointReleaseRule2,
+  parameters: [request : UorTouchpointReleaseRequest],
+  result: Bool,
+  body: (((project request class) =? (uorTouchpointReleaseClassCore)) && ((project request audience) =? (uorTouchpointReleaseAudiencePublic)))
+}
+
+definition{
+  name: uorTouchpointReleaseRule3,
+  parameters: [request : UorTouchpointReleaseRequest],
+  result: Bool,
+  body: (((project request class) =? (uorTouchpointReleaseClassCore)) && ((project request audience) =? (uorTouchpointReleaseAudienceMembers)))
+}
+
+definition{
+  name: uorTouchpointReleaseRule4,
+  parameters: [request : UorTouchpointReleaseRequest],
+  result: Bool,
+  body: (((project request class) =? (uorTouchpointReleaseClassMembers)) && ((project request audience) =? (uorTouchpointReleaseAudiencePublic)))
+}
+
+definition{
+  name: uorTouchpointReleaseRule5,
+  parameters: [request : UorTouchpointReleaseRequest],
+  result: Bool,
+  body: ((project request trace) =? (uorTouchpointReleaseTraceNone))
+}
+
+definition{
+  name: uorTouchpointReleaseRule6,
+  parameters: [request : UorTouchpointReleaseRequest],
+  result: Bool,
+  body: ((project request facts) =? (uorTouchpointReleaseFactsChanged))
+}
+
+definition{
+  name: uorTouchpointReleaseRule7,
+  parameters: [request : UorTouchpointReleaseRequest],
+  result: Bool,
+  body: (not ((project request grant) =? (uorTouchpointReleaseGrantCovers)))
+}
+
+definition{
+  name: uorTouchpointReleaseRule8,
+  parameters: [request : UorTouchpointReleaseRequest],
+  result: Bool,
+  body: (((project request act) =? (uorTouchpointReleaseActPost)) && (not ((project request approval) =? (uorTouchpointReleaseApprovalNamed))))
+}
+
+definition{
+  name: uorTouchpointReleaseJudge,
+  parameters: [request : UorTouchpointReleaseRequest],
+  result: Nat,
+  body: (if (uorTouchpointReleaseRule1 request) then (uorTouchpointReleaseAnswerRefuse) else (if (uorTouchpointReleaseRule2 request) then (uorTouchpointReleaseAnswerRefuse) else (if (uorTouchpointReleaseRule3 request) then (uorTouchpointReleaseAnswerRefuse) else (if (uorTouchpointReleaseRule4 request) then (uorTouchpointReleaseAnswerRefuse) else (if (uorTouchpointReleaseRule5 request) then (uorTouchpointReleaseAnswerRefuse) else (if (uorTouchpointReleaseRule6 request) then (uorTouchpointReleaseAnswerRefuse) else (if (uorTouchpointReleaseRule7 request) then (uorTouchpointReleaseAnswerRefuse) else (if (uorTouchpointReleaseRule8 request) then (uorTouchpointReleaseAnswerDraft) else (uorTouchpointReleaseAnswerRelease)))))))))
+}
+
+definition{
+  name: uorTouchpointReleaseEncodeAnswer,
+  parameters: [code : Nat],
+  result: Bytes,
+  body: (if (code =? (uorTouchpointReleaseAnswerRelease)) then 0x72656c65617365 else (if (code =? (uorTouchpointReleaseAnswerDraft)) then 0x6472616674 else (if (code =? (uorTouchpointReleaseAnswerRefuse)) then 0x726566757365 else 0x696e76616c6964)))
+}
+
+definition{
+  name: uorTouchpointReleaseDispatch,
+  parameters: [value : Bytes],
+  result: Bytes,
+  body: (if (184 <? (Foundation.Bytes::byteLength value)) then 0x696e76616c6964 else (match (uorTouchpointReleaseDecodeField1 value 0)
+    | Option.none => 0x696e76616c6964
+    | Option.some request => (uorTouchpointReleaseEncodeAnswer (uorTouchpointReleaseJudge request)))),
+  axioms: [Quot.sound, propext]
+}
+\end{semanticmodule}
+\end{lexlean}

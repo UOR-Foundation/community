@@ -1,0 +1,224 @@
+\begin{lexlean}{UorPlanPhaseProofs}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{prism.arch@1.0.0}
+\importmodule{UorPlanPhase}
+\title{Text application model}
+\begin{semanticmodule}
+definition{
+  name: breaksInv001,
+  parameters: [request : UorPlanPhase::UorPlanPhaseRequest],
+  result: Bool,
+  body: (((((((project request adopted) <? 2) && ((project request published) <? 2)) && ((project request home) <? 2)) && ((project request holders) <? 2)) && ((project request adopted) =? (UorPlanPhase::uorPlanPhaseAdoptedNo))) && (not ((UorPlanPhase::uorPlanPhaseJudge request) =? (UorPlanPhase::uorPlanPhaseAnswerOne))))
+}
+
+theorem{
+  name: inv001Holds,
+  parameters: [request : UorPlanPhase::UorPlanPhaseRequest],
+  statement: ((breaksInv001 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorPlanPhase::uorPlanPhaseAdoptedNo,
+      UorPlanPhase::uorPlanPhaseAdoptedYes,
+      UorPlanPhase::uorPlanPhaseAnswerDone,
+      UorPlanPhase::uorPlanPhaseAnswerOne,
+      UorPlanPhase::uorPlanPhaseAnswerThree,
+      UorPlanPhase::uorPlanPhaseAnswerTwo,
+      UorPlanPhase::uorPlanPhaseHoldersNo,
+      UorPlanPhase::uorPlanPhaseHoldersYes,
+      UorPlanPhase::uorPlanPhaseHomeNo,
+      UorPlanPhase::uorPlanPhaseHomeYes,
+      UorPlanPhase::uorPlanPhaseJudge,
+      UorPlanPhase::uorPlanPhasePublishedNo,
+      UorPlanPhase::uorPlanPhasePublishedYes,
+      UorPlanPhase::uorPlanPhaseRule1,
+      UorPlanPhase::uorPlanPhaseRule2,
+      UorPlanPhase::uorPlanPhaseRule3,
+      UorPlanPhase::uorPlanPhaseRule4,
+      breaksInv001
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv002,
+  parameters: [request : UorPlanPhase::UorPlanPhaseRequest],
+  result: Bool,
+  body: (((((((project request adopted) <? 2) && ((project request published) <? 2)) && ((project request home) <? 2)) && ((project request holders) <? 2)) && ((project request published) =? (UorPlanPhase::uorPlanPhasePublishedNo))) && ((UorPlanPhase::uorPlanPhaseJudge request) =? (UorPlanPhase::uorPlanPhaseAnswerThree)))
+}
+
+theorem{
+  name: inv002Holds,
+  parameters: [request : UorPlanPhase::UorPlanPhaseRequest],
+  statement: ((breaksInv002 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorPlanPhase::uorPlanPhaseAdoptedNo,
+      UorPlanPhase::uorPlanPhaseAdoptedYes,
+      UorPlanPhase::uorPlanPhaseAnswerDone,
+      UorPlanPhase::uorPlanPhaseAnswerOne,
+      UorPlanPhase::uorPlanPhaseAnswerThree,
+      UorPlanPhase::uorPlanPhaseAnswerTwo,
+      UorPlanPhase::uorPlanPhaseHoldersNo,
+      UorPlanPhase::uorPlanPhaseHoldersYes,
+      UorPlanPhase::uorPlanPhaseHomeNo,
+      UorPlanPhase::uorPlanPhaseHomeYes,
+      UorPlanPhase::uorPlanPhaseJudge,
+      UorPlanPhase::uorPlanPhasePublishedNo,
+      UorPlanPhase::uorPlanPhasePublishedYes,
+      UorPlanPhase::uorPlanPhaseRule1,
+      UorPlanPhase::uorPlanPhaseRule2,
+      UorPlanPhase::uorPlanPhaseRule3,
+      UorPlanPhase::uorPlanPhaseRule4,
+      breaksInv002
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv003,
+  parameters: [request : UorPlanPhase::UorPlanPhaseRequest],
+  result: Bool,
+  body: (((((((project request adopted) <? 2) && ((project request published) <? 2)) && ((project request home) <? 2)) && ((project request holders) <? 2)) && ((project request published) =? (UorPlanPhase::uorPlanPhasePublishedNo))) && ((UorPlanPhase::uorPlanPhaseJudge request) =? (UorPlanPhase::uorPlanPhaseAnswerDone)))
+}
+
+theorem{
+  name: inv003Holds,
+  parameters: [request : UorPlanPhase::UorPlanPhaseRequest],
+  statement: ((breaksInv003 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorPlanPhase::uorPlanPhaseAdoptedNo,
+      UorPlanPhase::uorPlanPhaseAdoptedYes,
+      UorPlanPhase::uorPlanPhaseAnswerDone,
+      UorPlanPhase::uorPlanPhaseAnswerOne,
+      UorPlanPhase::uorPlanPhaseAnswerThree,
+      UorPlanPhase::uorPlanPhaseAnswerTwo,
+      UorPlanPhase::uorPlanPhaseHoldersNo,
+      UorPlanPhase::uorPlanPhaseHoldersYes,
+      UorPlanPhase::uorPlanPhaseHomeNo,
+      UorPlanPhase::uorPlanPhaseHomeYes,
+      UorPlanPhase::uorPlanPhaseJudge,
+      UorPlanPhase::uorPlanPhasePublishedNo,
+      UorPlanPhase::uorPlanPhasePublishedYes,
+      UorPlanPhase::uorPlanPhaseRule1,
+      UorPlanPhase::uorPlanPhaseRule2,
+      UorPlanPhase::uorPlanPhaseRule3,
+      UorPlanPhase::uorPlanPhaseRule4,
+      breaksInv003
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv004,
+  parameters: [request : UorPlanPhase::UorPlanPhaseRequest],
+  result: Bool,
+  body: (((((((project request adopted) <? 2) && ((project request published) <? 2)) && ((project request home) <? 2)) && ((project request holders) <? 2)) && ((project request home) =? (UorPlanPhase::uorPlanPhaseHomeNo))) && ((UorPlanPhase::uorPlanPhaseJudge request) =? (UorPlanPhase::uorPlanPhaseAnswerDone)))
+}
+
+theorem{
+  name: inv004Holds,
+  parameters: [request : UorPlanPhase::UorPlanPhaseRequest],
+  statement: ((breaksInv004 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorPlanPhase::uorPlanPhaseAdoptedNo,
+      UorPlanPhase::uorPlanPhaseAdoptedYes,
+      UorPlanPhase::uorPlanPhaseAnswerDone,
+      UorPlanPhase::uorPlanPhaseAnswerOne,
+      UorPlanPhase::uorPlanPhaseAnswerThree,
+      UorPlanPhase::uorPlanPhaseAnswerTwo,
+      UorPlanPhase::uorPlanPhaseHoldersNo,
+      UorPlanPhase::uorPlanPhaseHoldersYes,
+      UorPlanPhase::uorPlanPhaseHomeNo,
+      UorPlanPhase::uorPlanPhaseHomeYes,
+      UorPlanPhase::uorPlanPhaseJudge,
+      UorPlanPhase::uorPlanPhasePublishedNo,
+      UorPlanPhase::uorPlanPhasePublishedYes,
+      UorPlanPhase::uorPlanPhaseRule1,
+      UorPlanPhase::uorPlanPhaseRule2,
+      UorPlanPhase::uorPlanPhaseRule3,
+      UorPlanPhase::uorPlanPhaseRule4,
+      breaksInv004
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv005,
+  parameters: [request : UorPlanPhase::UorPlanPhaseRequest],
+  result: Bool,
+  body: (((((((project request adopted) <? 2) && ((project request published) <? 2)) && ((project request home) <? 2)) && ((project request holders) <? 2)) && ((project request holders) =? (UorPlanPhase::uorPlanPhaseHoldersNo))) && ((UorPlanPhase::uorPlanPhaseJudge request) =? (UorPlanPhase::uorPlanPhaseAnswerDone)))
+}
+
+theorem{
+  name: inv005Holds,
+  parameters: [request : UorPlanPhase::UorPlanPhaseRequest],
+  statement: ((breaksInv005 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorPlanPhase::uorPlanPhaseAdoptedNo,
+      UorPlanPhase::uorPlanPhaseAdoptedYes,
+      UorPlanPhase::uorPlanPhaseAnswerDone,
+      UorPlanPhase::uorPlanPhaseAnswerOne,
+      UorPlanPhase::uorPlanPhaseAnswerThree,
+      UorPlanPhase::uorPlanPhaseAnswerTwo,
+      UorPlanPhase::uorPlanPhaseHoldersNo,
+      UorPlanPhase::uorPlanPhaseHoldersYes,
+      UorPlanPhase::uorPlanPhaseHomeNo,
+      UorPlanPhase::uorPlanPhaseHomeYes,
+      UorPlanPhase::uorPlanPhaseJudge,
+      UorPlanPhase::uorPlanPhasePublishedNo,
+      UorPlanPhase::uorPlanPhasePublishedYes,
+      UorPlanPhase::uorPlanPhaseRule1,
+      UorPlanPhase::uorPlanPhaseRule2,
+      UorPlanPhase::uorPlanPhaseRule3,
+      UorPlanPhase::uorPlanPhaseRule4,
+      breaksInv005
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: breaksInv006,
+  parameters: [request : UorPlanPhase::UorPlanPhaseRequest],
+  result: Bool,
+  body: (((((((project request adopted) <? 2) && ((project request published) <? 2)) && ((project request home) <? 2)) && ((project request holders) <? 2)) && ((project request adopted) =? (UorPlanPhase::uorPlanPhaseAdoptedNo))) && ((UorPlanPhase::uorPlanPhaseJudge request) =? (UorPlanPhase::uorPlanPhaseAnswerDone)))
+}
+
+theorem{
+  name: inv006Holds,
+  parameters: [request : UorPlanPhase::UorPlanPhaseRequest],
+  statement: ((breaksInv006 request) = false),
+  proof: linear_arithmetic{
+    definitions: [
+      UorPlanPhase::uorPlanPhaseAdoptedNo,
+      UorPlanPhase::uorPlanPhaseAdoptedYes,
+      UorPlanPhase::uorPlanPhaseAnswerDone,
+      UorPlanPhase::uorPlanPhaseAnswerOne,
+      UorPlanPhase::uorPlanPhaseAnswerThree,
+      UorPlanPhase::uorPlanPhaseAnswerTwo,
+      UorPlanPhase::uorPlanPhaseHoldersNo,
+      UorPlanPhase::uorPlanPhaseHoldersYes,
+      UorPlanPhase::uorPlanPhaseHomeNo,
+      UorPlanPhase::uorPlanPhaseHomeYes,
+      UorPlanPhase::uorPlanPhaseJudge,
+      UorPlanPhase::uorPlanPhasePublishedNo,
+      UorPlanPhase::uorPlanPhasePublishedYes,
+      UorPlanPhase::uorPlanPhaseRule1,
+      UorPlanPhase::uorPlanPhaseRule2,
+      UorPlanPhase::uorPlanPhaseRule3,
+      UorPlanPhase::uorPlanPhaseRule4,
+      breaksInv006
+    ]
+  },
+  axioms: [Quot.sound, propext]
+}
+\end{semanticmodule}
+\end{lexlean}
