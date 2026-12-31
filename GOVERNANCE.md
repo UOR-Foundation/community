@@ -19,3 +19,7 @@ Qortara Logic is preferred when available and authorized. The portable path uses
 Foundation v2.3 supersedes the old universal Template contract. This document does not retire or modify the still byte-bound files: a separate exact-revision migration must reconcile SDK contract checks and existing accepted architecture, retain native acceptance and qualify the structural baseline and rejection behavior. Until that migration is qualified, the existing `just vv` and SDK checks remain in force. No local lock rewrite or new check runner is introduced here.
 
 The immediate risk is confusing executable community norms with governance authority or losing the local verification boundary during migration. The measurable benefit of this change is four additional common governance entrypoints and a review evidence template; enforcement, native Qortara outcomes and time savings are not established. Amend or retire this document through a scoped reviewed PR under actual Foundation authority; retain historical decisions and stronger accepted obligations.
+
+## Decisions
+
+Follow the decision and approval requirements of the [Foundation Governance Framework](https://github.com/UOR-Foundation/.github/blob/main/governance/GOVERNANCE.md) and any existing stronger local gate. Use scoped issues, focused pull requests and exact-revision evidence; no check result grants decision authority.
